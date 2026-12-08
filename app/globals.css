@@ -19,10 +19,8 @@ body {
   font: 1rem/1.55 system-ui, sans-serif;
 }
 
-body:has(dialog[open]) { overflow: hidden; }
 a { color: inherit; text-underline-offset: .25em; }
-button { color: inherit; font: inherit; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
+a:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
 [id] { scroll-margin-top: 6rem; }
 body:has(.brand-preview) [id] { scroll-margin-top: 8rem; }
 .wrap { width: min(var(--wrap), 100% - clamp(2rem, 7vw, 7rem)); margin-inline: auto; }
@@ -89,12 +87,10 @@ nav { display: flex; gap: clamp(1rem, 4vw, 2.6rem); }
 nav a { padding-block: .65rem; text-decoration: none; }
 nav a:hover { text-decoration: underline; }
 
-.cart { justify-self: end; }
-
-.cart-trigger {
+.vipps-top-link {
   display: inline-flex;
   align-items: center;
-  gap: .6rem;
+  justify-self: end;
   min-height: 2.7rem;
   padding: .35rem .8rem;
   border: 1px solid var(--line);
@@ -102,33 +98,10 @@ nav a:hover { text-decoration: underline; }
   background: transparent;
   font-size: .88rem;
   font-weight: 650;
-  cursor: pointer;
+  text-decoration: none;
 }
 
-.cart-trigger:hover { background: var(--cream); }
-.vipps-top-link { text-decoration: none; }
-
-.bag-icon {
-  display: inline-block;
-  position: relative;
-  width: 1.05em;
-  height: .88em;
-  margin-top: .3em;
-  border: .08em solid currentColor;
-  border-radius: .11em;
-}
-
-.bag-icon::before {
-  content: "";
-  position: absolute;
-  inset: -.38em auto auto 50%;
-  width: .48em;
-  height: .43em;
-  transform: translateX(-50%);
-  border: .08em solid currentColor;
-  border-bottom: 0;
-  border-radius: .5em .5em 0 0;
-}
+.vipps-top-link:hover { background: var(--cream); }
 
 .hero {
   display: grid;
@@ -257,41 +230,6 @@ h3 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
 .company-details .brand { color: var(--ink); }
 .footer-note { color: var(--muted); font-size: .85rem; }
 
-.cart-drawer {
-  position: fixed;
-  inset: 0 0 0 auto;
-  width: min(27rem, 100%);
-  max-width: none;
-  height: 100dvh;
-  max-height: 100dvh;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: -1rem 0 3rem #28181528;
-}
-
-.cart-drawer::backdrop { background: #21141180; }
-
-.cart-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.25rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.cart-header h2 { font-size: 1.9rem; }
-.cart-close { width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid var(--line); background: transparent; font-size: 1.5rem; cursor: pointer; }
-.cart-close:hover { background: var(--cream); }
-.cart-empty { padding: 3rem 1.25rem; text-align: center; color: var(--muted); }
-.cart-empty > .bag-icon { color: var(--wine); font-size: 2rem; }
-.cart-empty p { margin: .7rem auto; max-width: 28ch; }
-.cart-empty .cart-status { color: var(--ink); font-weight: 700; }
-.cart-empty .action { margin-top: .75rem; }
-
 @media (max-width: 58rem) {
   .range { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -308,6 +246,5 @@ h3 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
   .brand-preview { --logo-height: 4.25rem; position: static; }
   .topbar nav { grid-row: 2; grid-column: 1 / -1; gap: 1.35rem; font-size: .9rem; }
   .topbar nav a { padding-block: .4rem .55rem; }
-  .cart { grid-row: 1; grid-column: 2; }
-  .cart-trigger { min-height: 2.4rem; }
+  .vipps-top-link { grid-row: 1; grid-column: 2; min-height: 2.4rem; }
 }

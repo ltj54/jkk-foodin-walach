@@ -1,6 +1,6 @@
 # JKK FoodIn – nettsideskisse
 
-Statisk forhåndsvisning for den norske importøren JKK FoodIn. Dette er ikke en bestillingsløsning. Siden har ingen handlekurv, skjema, betaling, ordremottak, sporing eller aktiv frakt.
+Statisk forhåndsvisning for den norske importøren JKK FoodIn. Produktkortene viser priser fra Vipps. Lenken og QR-koden åpner den eksisterende menyen til JKK FoodIn Coffee, der kunden velger varer og betaler.
 
 ## Lokalt
 
@@ -15,4 +15,4 @@ Krever Node 24 og npm. Kjør `npm ci` og `npm run dev` fra prosjektroten. Intell
 
 ## Lokalt kundeunderlag
 
-`private/` er ignorert av Git og brukes til vedlegg, rå e-post, interne notater og kravspesifikasjonen `private/KRAVSPESIFIKASJON.md`. `AVTALEUTKAST_NETTSIDE_OG_DRIFT.md` er et lokalt, ignorert utkast. Kopier bare godkjente publiseringsfiler til `public/`; legg aldri betalings-QR, originalvedlegg eller personopplysninger der.
+`private/` er ignorert av Git og brukes til vedlegg, rå e-post, interne notater og kravspesifikasjonen `private/KRAVSPESIFIKASJON.md`. `AVTALEUTKAST_NETTSIDE_OG_DRIFT.md` er et lokalt, ignorert utkast. Webversjonene av logoen, posebildene og Vipps-QR-koden som brukes i forhåndsvisningen, ligger i `app/assets/`.
