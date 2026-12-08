@@ -1,0 +1,12 @@
+/node_modules/
+/.next/
+/out/
+/.idea/
+/next-env.d.ts
+/private/
+/AVTALEUTKAST_NETTSIDE_OG_DRIFT.md
+/tmp/
+/.env*
+!.env.example
+*.tsbuildinfo
+npm-debug.log*
