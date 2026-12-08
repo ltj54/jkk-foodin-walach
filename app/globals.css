@@ -137,10 +137,14 @@ nav a:hover { text-decoration: underline; }
   background: var(--cream);
 }
 
-.hero-copy { align-self: center; padding: clamp(1.75rem, 5vw, 5rem); }
+.hero-copy { align-self: center; container-type: inline-size; padding: clamp(1.75rem, 5vw, 5rem); overflow-wrap: anywhere; }
 .eyebrow { margin: 0 0 1.25rem; color: var(--wine); font-weight: 750; font-size: .73rem; letter-spacing: .16em; text-transform: uppercase; }
 h1, h2, h3 { margin: 0; font: 400 1rem/1.06 var(--display); letter-spacing: -.035em; }
-h1 { max-width: 12ch; font-size: clamp(2.25rem, 5.1vw, 5rem); }
+.hero h1 {
+  max-width: 15ch;
+  font-size: clamp(2rem, 14cqi, 5rem);
+  hyphens: manual;
+}
 h2 { font-size: clamp(2rem, 3.7vw, 3.5rem); }
 h3 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
 .hero-intro { max-width: 33ch; margin: 1.35rem 0 1.65rem; color: var(--muted); }
@@ -238,7 +242,7 @@ h3 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem 2rem;
-  margin-block: clamp(1.5rem, 4vw, 3rem);
+  margin-top: clamp(1rem, 3vw, 2.25rem);
   padding: clamp(1rem, 3vw, 2.25rem);
   border: 1px solid var(--line);
 }
@@ -295,7 +299,7 @@ h3 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
 @media (max-width: 43.75rem) {
   .hero { grid-template-columns: 1fr; }
   .hero-photo { min-height: 0; aspect-ratio: 1.4; }
-  h1 { max-width: 16ch; font-size: clamp(2.25rem, 8vw, 3.6rem); }
+  .hero h1 { max-width: 16ch; font-size: clamp(2.25rem, 12cqi, 3.6rem); }
   .about-inner { grid-template-columns: 1fr; }
 }
 

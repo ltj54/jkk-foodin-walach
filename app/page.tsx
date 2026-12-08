@@ -99,7 +99,7 @@ export default async function Home() {
         <section className="wrap hero" aria-labelledby="overskrift">
           <div className="hero-copy">
             <p className="eyebrow">Momentum Coffee</p>
-            <h1 id="overskrift">Kaffe fra et familiebrenneri i Polen</h1>
+            <h1 id="overskrift">Kaffe fra et familie&shy;brenneri i&nbsp;Polen</h1>
             <p className="hero-intro">
               Fire kaffer fra Momentum Coffee, importert til Norge av JKK FoodIn.
             </p>
@@ -111,6 +111,24 @@ export default async function Home() {
             <Image src={espresso} alt="Espresso med gyllen crema, servert i en lys kopp" sizes="(max-width: 700px) 100vw, 55vw" preload />
           </div>
         </section>
+        {(vippsQr || vippsUrl) && (
+          <section className="wrap vipps-preview" id={pageAnchors.vipps} aria-labelledby="vipps-tittel">
+            <div>
+              <h2 id="vipps-tittel">Se kaffeutvalget i Vipps</h2>
+              {vippsUrl && <a className="action" href={vippsUrl}>Åpne Vipps</a>}
+              {vippsQr && <p>Ser du siden på PC? Skann koden med mobilkameraet.</p>}
+            </div>
+            {vippsQr && (
+              <Image
+                className="vipps-qr"
+                src={vippsQr}
+                width={800}
+                height={800}
+                alt="Vipps-QR-kode for menyen til JKK FoodIn Coffee"
+              />
+            )}
+          </section>
+        )}
         <section className="wrap selection" id={pageAnchors.coffee} aria-labelledby="kaffe-tittel">
           <div className="section-heading">
             <h2 id="kaffe-tittel">Kaffeutvalget</h2>
@@ -157,24 +175,6 @@ export default async function Home() {
             </p>
           </div>
         </section>
-        {(vippsQr || vippsUrl) && (
-          <section className="wrap vipps-preview" id={pageAnchors.vipps} aria-labelledby="vipps-tittel">
-            <div>
-              <h2 id="vipps-tittel">Se kaffeutvalget i Vipps</h2>
-              {vippsUrl && <a className="action" href={vippsUrl}>Åpne Vipps</a>}
-              {vippsQr && <p>Ser du siden på PC? Skann koden med mobilkameraet.</p>}
-            </div>
-            {vippsQr && (
-              <Image
-                className="vipps-qr"
-                src={vippsQr}
-                width={800}
-                height={800}
-                alt="Vipps-QR-kode for menyen til JKK FoodIn Coffee"
-              />
-            )}
-          </section>
-        )}
       </main>
       <footer className="wrap footer">
         <address className="company-details">
