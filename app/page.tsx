@@ -59,7 +59,6 @@ export default function Home() {
             <a href={`#${pageAnchors.coffee}`}>Kaffen</a>
             <a href={`#${pageAnchors.about}`}>Om oss</a>
           </nav>
-          <a className="vipps-top-link" href={vippsUrl}>Bestill i Vipps</a>
         </div>
       </header>
       <main id={pageAnchors.content} tabIndex={-1}>
