@@ -4,7 +4,7 @@ Statisk forhåndsvisning for den norske importøren JKK FoodIn. Dette er ikke en
 
 ## Lokalt
 
-Krever Node 24 og npm. Kjør `npm ci` og `npm run dev` fra prosjektroten. IntelliJ: åpne denne mappen og velg **Start JKK FoodIn**. Port 3116: <http://127.0.0.1:3116/jkk-foodin-walach/>. `npm run lint` kontrollerer kode; `npm run build` lager en statisk eksport i `out/`. `app/` inneholder nettsiden, `.run/` inneholder IntelliJ-konfigurasjonen.
+Krever Node 24 og npm. Kjør `npm ci` og `npm run dev` fra prosjektroten. IntelliJ: åpne denne mappen og velg **Start JKK FoodIn**. Port 3117: <http://127.0.0.1:3117/jkk-foodin-walach/>. `npm run lint` kontrollerer kode; `npm run build` lager en statisk eksport i `out/`. `app/` inneholder nettsiden, `.run/` inneholder IntelliJ-konfigurasjonen.
 
 ## Første GitHub Pages-publisering
 

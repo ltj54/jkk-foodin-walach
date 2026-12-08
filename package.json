@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "dev": "next dev --webpack -H 127.0.0.1 --port 3116",
+    "dev": "next dev --webpack -H 127.0.0.1 --port 3117",
     "build": "next build",
     "lint": "eslint ."
   },
