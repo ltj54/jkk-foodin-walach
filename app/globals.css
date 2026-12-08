@@ -209,6 +209,10 @@ h3 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
 .vipps-preview p { margin: .65rem 0 0; color: var(--muted); }
 .vipps-qr { display: block; width: 10rem; max-width: 100%; height: auto; }
 
+@media (hover: hover) and (pointer: fine) {
+  .vipps-preview .action { display: none; }
+}
+
 .footer { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.25rem; padding-block: 1.75rem; }
 .company-details { display: grid; gap: .4rem; color: var(--muted); font-size: .9rem; font-style: normal; }
 .company-details .brand { color: var(--ink); }
