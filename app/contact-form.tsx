@@ -1,4 +1,20 @@
+"use client";
+
+import type { ReactNode } from "react";
 import { pageAnchors } from "./anchors";
+
+function openContact() {
+  const dialog = document.getElementById(pageAnchors.contact);
+  if (dialog instanceof HTMLDialogElement) dialog.showModal();
+}
+
+export function ContactTrigger({ children, className }: Readonly<{ children: ReactNode; className: string }>) {
+  return (
+    <button type="button" className={className} aria-haspopup="dialog" aria-controls={pageAnchors.contact} onClick={openContact}>
+      {children}
+    </button>
+  );
+}
 
 export function ContactForm({ formId }: Readonly<{ formId?: string }>) {
   const action = formId ? `https://formsubmit.co/${encodeURIComponent(formId)}` : undefined;
@@ -26,8 +42,18 @@ export function ContactForm({ formId }: Readonly<{ formId?: string }>) {
   );
 
   return (
-    <section className="wrap contact" id={pageAnchors.contact} aria-labelledby="kontakt-tittel">
-      <h2 id="kontakt-tittel">Kontakt oss</h2>
+    <dialog className="contact-dialog" id={pageAnchors.contact} aria-labelledby="kontakt-tittel">
+      <div className="contact-dialog-header">
+        <h2 id="kontakt-tittel">Kontakt oss</h2>
+        <button
+          className="contact-dialog-close"
+          type="button"
+          aria-label="Lukk kontaktskjemaet"
+          onClick={(event) => event.currentTarget.closest("dialog")?.close()}
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
       {action ? (
         <form className="contact-fields" action={action} method="post">
           {fields}
@@ -35,6 +61,6 @@ export function ContactForm({ formId }: Readonly<{ formId?: string }>) {
       ) : (
         <div className="contact-fields">{fields}</div>
       )}
-    </section>
+    </dialog>
   );
 }

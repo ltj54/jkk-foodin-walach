@@ -1,7 +1,10 @@
 import Image from "next/image";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { pageAnchors } from "./anchors";
 import { CartPreview } from "./cart-preview";
-import { ContactForm } from "./contact-form";
+import { ContactForm, ContactTrigger } from "./contact-form";
+import { PackagingTurner } from "./packaging-turner";
 import blackGoldPhoto from "./assets/black-gold.webp";
 import coffeeinaPhoto from "./assets/coffeeina.webp";
 import logo from "./assets/jkk-logo.webp";
@@ -12,6 +15,7 @@ const vippsUrl = "https://qr.vipps.no/vp/cNrbz9kcM";
 
 const coffees = [
   {
+    slug: "coffeeina",
     name: "Coffeeina",
     blend: "100 % robusta",
     description: "Kraftig aroma og høyt koffeininnhold. Passer til espresso og kaffe med melk.",
@@ -20,6 +24,7 @@ const coffees = [
     photo: coffeeinaPhoto,
   },
   {
+    slug: "synergia",
     name: "Synergia",
     blend: "50 % arabika · 50 % robusta",
     description: "Fyldig kropp og crema som holder seg. God til espresso og kaffe med melk.",
@@ -28,6 +33,7 @@ const coffees = [
     photo: null,
   },
   {
+    slug: "black-gold",
     name: "Black Gold",
     blend: "100 % arabika",
     description: "Intens aroma, mild smak og lav syrlighet.",
@@ -36,6 +42,7 @@ const coffees = [
     photo: blackGoldPhoto,
   },
   {
+    slug: "harmonia",
     name: "Harmonia",
     blend: "70 % arabika · 30 % robusta",
     description: "Fyldig smak og balansert styrke. Passer godt til kaffe med melk.",
@@ -45,7 +52,57 @@ const coffees = [
   },
 ] as const;
 
-export default function Home() {
+type CoffeePreview = (typeof coffees)[number] & { packagingPreview?: string };
+
+function renderCoffeeArtwork(coffee: CoffeePreview, harmoniaBack?: string) {
+  if (coffee.slug === "harmonia" && coffee.packagingPreview && harmoniaBack) {
+    return <PackagingTurner front={coffee.packagingPreview} back={harmoniaBack} />;
+  }
+
+  if (coffee.packagingPreview) {
+    return (
+      <Image
+        className="coffee-photo coffee-packaging"
+        src={coffee.packagingPreview}
+        width={265}
+        height={480}
+        alt={`Ny posegrafikk for Momentum Coffee ${coffee.name}`}
+      />
+    );
+  }
+
+  if (coffee.photo) {
+    return <Image className="coffee-photo" src={coffee.photo} alt={`Momentum Coffee-pose med ${coffee.name}`} />;
+  }
+
+  return (
+    <>
+      <span className="bean bean-left" aria-hidden="true" />
+      <span className="bean bean-right" aria-hidden="true" />
+    </>
+  );
+}
+
+async function readPackagingPreview(slug: (typeof coffees)[number]["slug"] | "harmonia-back") {
+  if (process.env.NODE_ENV !== "development") return;
+
+  try {
+    const image = await readFile(join(process.cwd(), "private", "forhandsvisning", "posegrafikk", `${slug}.webp`));
+    return `data:image/webp;base64,${image.toString("base64")}`;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+  }
+}
+
+export default async function Home() {
+  const [products, harmoniaBack] = await Promise.all([
+    Promise.all(coffees.map(async (coffee) => ({
+      ...coffee,
+      packagingPreview: await readPackagingPreview(coffee.slug),
+    }))),
+    readPackagingPreview("harmonia-back"),
+  ]);
+
   return (
     <>
       <a className="skip" href={`#${pageAnchors.content}`}>Gå til hovedinnhold</a>
@@ -59,14 +116,14 @@ export default function Home() {
           </div>
           <nav aria-label="Hovedmeny">
             <a href={`#${pageAnchors.coffee}`}>Kaffen</a>
+            <a href={`#${pageAnchors.business}`}>Bedrift</a>
             <a href={`#${pageAnchors.about}`}>Om oss</a>
-            <a href={`#${pageAnchors.contact}`}>Kontakt</a>
+            <ContactTrigger className="nav-contact">Kontakt</ContactTrigger>
           </nav>
           <div className="topbar-tools">
             <fieldset className="language-picker" aria-label="Språk">
               <span aria-current="true" title="Norsk">NO</span>
-              <button type="button" disabled aria-label="Engelsk, kommer senere" title="Engelsk kommer senere">EN?</button>
-              <button type="button" disabled aria-label="Polsk, kommer senere" title="Polsk kommer senere">PL?</button>
+              <button type="button" disabled aria-label="Engelsk, kommer senere" title="Engelsk kommer senere">EN</button>
             </fieldset>
             <CartPreview />
           </div>
@@ -88,6 +145,16 @@ export default function Home() {
             <Image src={espresso} alt="Espresso med gyllen crema, servert i en lys kopp" sizes="(max-width: 700px) 100vw, 55vw" preload />
           </div>
         </section>
+        <section className="wrap business" id={pageAnchors.business} aria-labelledby="bedrift-tittel">
+          <div>
+            <h2 id="bedrift-tittel">Kaffe til bedriften</h2>
+            <p>
+              Vi leverer hele kaffebønner i 1 kg-poser til restauranter, kafeer, kontorer og andre bedrifter.
+              Ta kontakt for et uforpliktende tilbud eller en prat om samarbeid.
+            </p>
+          </div>
+          <ContactTrigger className="action">Kontakt oss</ContactTrigger>
+        </section>
         <section className="wrap vipps-preview" id={pageAnchors.vipps} aria-labelledby="vipps-tittel">
           <div>
             <h2 id="vipps-tittel">Se kaffeutvalget i Vipps</h2>
@@ -102,17 +169,10 @@ export default function Home() {
             <p>Brente, hele kaffebønner</p>
           </div>
           <ul className="range">
-            {coffees.map((coffee) => (
-              <li className="coffee" key={coffee.name}>
+            {products.map((coffee) => (
+              <li className="coffee" key={coffee.slug}>
                 <div className="coffee-art" data-color={coffee.color}>
-                  {coffee.photo ? (
-                    <Image className="coffee-photo" src={coffee.photo} alt={`Momentum Coffee-pose med ${coffee.name}`} />
-                  ) : (
-                    <>
-                      <span className="bean bean-left" aria-hidden="true" />
-                      <span className="bean bean-right" aria-hidden="true" />
-                    </>
-                  )}
+                  {renderCoffeeArtwork(coffee, harmoniaBack)}
                 </div>
                 <div className="coffee-copy">
                   <h3>{coffee.name}</h3>
@@ -130,12 +190,21 @@ export default function Home() {
         </section>
         <section className="about" id={pageAnchors.about} aria-labelledby="om-tittel">
           <div className="wrap about-inner">
-            <h2 id="om-tittel">Vennskapet bak kaffen</h2>
-            <p>
-              Momentum Coffee er et familiedrevet kaffebrenneri i Polen, drevet av
-              nære venner av Kazimierz Walach. Gjennom JKK FoodIn bringer han
-              kaffen deres til Norge.
-            </p>
+            <h2 id="om-tittel">Om oss</h2>
+            <div className="about-copy">
+              <p>
+                Kaffen vår brennes av vennene våre hos Momentum Coffee, et familiedrevet brenneri i Polen.
+                Vi i JKK FoodIn importerer og distribuerer kaffen i Norge.
+              </p>
+              <p>
+                Vi setter pris på tradisjonelt håndverk. Hos Momentum får bønnene den tiden de trenger.
+                Brenneriet følger brenningen tett og kontrollerer kvaliteten jevnlig.
+              </p>
+              <p>
+                Målet vårt er å gjøre kaffe av høy kvalitet tilgjengelig til en pris som tåler
+                sammenligning med prisene i dagligvarebutikkene.
+              </p>
+            </div>
           </div>
         </section>
         <ContactForm />
