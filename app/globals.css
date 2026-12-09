@@ -314,17 +314,20 @@ h3 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
 
 .vipps-preview h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); }
 .vipps-preview .action { margin-top: .85rem; }
-.vipps-preview p { margin: .65rem 0 0; color: var(--muted); }
-.vipps-qr { display: block; width: 10rem; max-width: 100%; height: auto; }
+.vipps-scan-hint, .vipps-qr { display: none; }
+.vipps-scan-hint { margin: .65rem 0 0; color: var(--muted); }
+.vipps-qr { width: 10rem; max-width: 100%; height: auto; }
 
 @media (hover: hover) and (pointer: fine) {
   .cart { display: block; }
   .vipps-preview .action { display: none; }
+  .vipps-scan-hint, .vipps-qr { display: block; }
 }
 
 @media (any-pointer: coarse) {
   .cart { display: none; }
   .vipps-preview .action { display: inline-flex; }
+  .vipps-scan-hint, .vipps-qr { display: none; }
 }
 
 .contact {

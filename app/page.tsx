@@ -92,7 +92,7 @@ export default function Home() {
           <div>
             <h2 id="vipps-tittel">Se kaffeutvalget i Vipps</h2>
             <a className="action" href={vippsUrl}>Åpne Vipps</a>
-            <p>Ser du siden på PC? Skann koden med mobilkameraet.</p>
+            <p className="vipps-scan-hint">Ser du siden på PC? Skann koden med mobilkameraet.</p>
           </div>
           <Image className="vipps-qr" src={vippsQr} alt="Vipps-QR-kode for menyen til JKK FoodIn Coffee" />
         </section>
