@@ -1,15 +1,15 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { useRef, useState } from "react";
 
-export function PackagingTurner({ front, back }: Readonly<{ front: string; back: string }>) {
+export function PackagingTurner({ front, back }: Readonly<{ front: StaticImageData; back: StaticImageData }>) {
   const detail = useRef<HTMLDialogElement>(null);
   const [showingBack, setShowingBack] = useState(false);
   const switchSide = showingBack ? "Vis forsiden av Harmonia-posen" : "Vis baksiden av Harmonia-posen";
   const images = [
-    { face: "front", src: front, width: 365, height: 661, alt: "Forsideetiketten på Harmonia-posen", visible: !showingBack },
-    { face: "back", src: back, width: 304, height: 597, alt: "Baksideetiketten på Harmonia-posen", visible: showingBack },
+    { face: "front", src: front, alt: "Forsideetiketten på Harmonia-posen", visible: !showingBack },
+    { face: "back", src: back, alt: "Baksideetiketten på Harmonia-posen", visible: showingBack },
   ].map(({ face, visible, alt, ...image }) => (
     <Image
       key={face}

@@ -1,13 +1,14 @@
 import Image from "next/image";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { pageAnchors } from "./anchors";
 import { CartPreview } from "./cart-preview";
 import { ContactForm, ContactTrigger } from "./contact-form";
 import { PackagingTurner } from "./packaging-turner";
 import blackGoldPhoto from "./assets/black-gold.webp";
 import coffeeinaPhoto from "./assets/coffeeina.webp";
+import harmoniaBack from "./assets/harmonia-back.webp";
+import harmoniaPhoto from "./assets/harmonia.webp";
 import logo from "./assets/jkk-logo.webp";
+import synergiaPhoto from "./assets/synergia.webp";
 import vippsQr from "./assets/vipps-qr.png";
 import espresso from "./espresso.webp";
 
@@ -30,7 +31,7 @@ const coffees = [
     description: "Fyldig kropp og crema som holder seg. God til espresso og kaffe med melk.",
     color: "umber",
     vippsPrice: 360,
-    photo: null,
+    photo: synergiaPhoto,
   },
   {
     slug: "black-gold",
@@ -48,61 +49,21 @@ const coffees = [
     description: "Fyldig smak og balansert styrke. Passer godt til kaffe med melk.",
     color: "olive",
     vippsPrice: 360,
-    photo: null,
+    photo: harmoniaPhoto,
   },
 ] as const;
 
-type CoffeePreview = (typeof coffees)[number] & { packagingPreview?: string };
-
-function renderCoffeeArtwork(coffee: CoffeePreview, harmoniaBack?: string) {
-  if (coffee.slug === "harmonia" && coffee.packagingPreview && harmoniaBack) {
-    return <PackagingTurner front={coffee.packagingPreview} back={harmoniaBack} />;
-  }
-
-  if (coffee.packagingPreview) {
-    return (
-      <Image
-        className="coffee-photo coffee-packaging"
-        src={coffee.packagingPreview}
-        width={265}
-        height={480}
-        alt={`Ny posegrafikk for Momentum Coffee ${coffee.name}`}
-      />
-    );
-  }
-
-  if (coffee.photo) {
-    return <Image className="coffee-photo" src={coffee.photo} alt={`Momentum Coffee-pose med ${coffee.name}`} />;
+function renderCoffeeArtwork(coffee: (typeof coffees)[number]) {
+  if (coffee.slug === "harmonia") {
+    return <PackagingTurner front={coffee.photo} back={harmoniaBack} />;
   }
 
   return (
-    <>
-      <span className="bean bean-left" aria-hidden="true" />
-      <span className="bean bean-right" aria-hidden="true" />
-    </>
+    <Image className="coffee-photo" src={coffee.photo} alt={`Posegrafikk for Momentum Coffee ${coffee.name}`} />
   );
 }
 
-async function readPackagingPreview(slug: (typeof coffees)[number]["slug"] | "harmonia-back") {
-  if (process.env.NODE_ENV !== "development") return;
-
-  try {
-    const image = await readFile(join(process.cwd(), "private", "forhandsvisning", "posegrafikk", `${slug}.webp`));
-    return `data:image/webp;base64,${image.toString("base64")}`;
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-  }
-}
-
-export default async function Home() {
-  const [products, harmoniaBack] = await Promise.all([
-    Promise.all(coffees.map(async (coffee) => ({
-      ...coffee,
-      packagingPreview: await readPackagingPreview(coffee.slug),
-    }))),
-    readPackagingPreview("harmonia-back"),
-  ]);
-
+export default function Home() {
   return (
     <>
       <a className="skip" href={`#${pageAnchors.content}`}>Gå til hovedinnhold</a>
@@ -169,10 +130,10 @@ export default async function Home() {
             <p>Brente, hele kaffebønner</p>
           </div>
           <ul className="range">
-            {products.map((coffee) => (
+            {coffees.map((coffee) => (
               <li className="coffee" key={coffee.slug}>
                 <div className="coffee-art" data-color={coffee.color}>
-                  {renderCoffeeArtwork(coffee, harmoniaBack)}
+                  {renderCoffeeArtwork(coffee)}
                 </div>
                 <div className="coffee-copy">
                   <h3>{coffee.name}</h3>
