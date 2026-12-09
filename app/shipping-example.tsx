@@ -52,6 +52,7 @@ export function ShippingExample({ coffeeName, unitPrice }: Readonly<{ coffeeName
       <fieldset className="shipping-example-payment" disabled>
         <legend>Betaling – eksempel</legend>
         <button type="button" className="action">Betal med Vipps</button>
+        <button type="button" className="action">Betal med kort</button>
       </fieldset>
       <details className="shipping-example-order">
         <summary>Vis eksempel på betalt ordre</summary>
