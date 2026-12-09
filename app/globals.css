@@ -196,6 +196,31 @@ nav a:hover, .nav-contact:hover { text-decoration: underline; }
 .cart-empty .cart-status { color: var(--ink); font-weight: 700; }
 .cart-empty .action { margin-top: .75rem; }
 
+.shipping-example { padding: 1.25rem; }
+.shipping-example h3 { font-size: 1.65rem; }
+.shipping-example p { margin: .5rem 0 0; color: var(--muted); font-size: .875rem; }
+.shipping-example-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-block: 1.2rem; }
+.shipping-example-options label { display: grid; gap: .3rem; font-weight: 650; font-size: .875rem; }
+.shipping-example-options select {
+  width: 100%;
+  min-height: 2.6rem;
+  padding: .4rem;
+  border: 1px solid var(--line);
+  border-radius: .2rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.shipping-example-summary { display: grid; gap: .45rem; margin: .75rem 0; font-size: .9rem; }
+.shipping-example-summary div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem .75rem; }
+.shipping-example-summary dd { margin: 0; font-weight: 650; }
+.shipping-example-total { padding-top: .65rem; border-top: 1px solid var(--line); font-weight: 750; }
+.shipping-example-payment { display: grid; gap: .45rem; min-inline-size: 0; margin: 1rem 0 0; padding: 0; border: 0; }
+.shipping-example-payment legend { padding: 0 0 .45rem; color: var(--muted); font-size: .875rem; font-weight: 650; }
+.shipping-example-payment button:disabled { border: 1px solid var(--line); background: var(--cream); color: var(--muted); font-family: inherit; }
+.shipping-example-order { margin-top: 1.1rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+.shipping-example-order summary { color: var(--wine); font-weight: 650; cursor: pointer; }
+
 .hero {
   display: grid;
   grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);

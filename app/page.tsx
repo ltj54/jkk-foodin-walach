@@ -3,6 +3,7 @@ import { pageAnchors } from "./anchors";
 import { CartPreview } from "./cart-preview";
 import { ContactForm, ContactTrigger } from "./contact-form";
 import { PackagingTurner } from "./packaging-turner";
+import { ShippingExample } from "./shipping-example";
 import blackGoldPhoto from "./assets/black-gold.webp";
 import coffeeinaPhoto from "./assets/coffeeina.webp";
 import harmoniaBack from "./assets/harmonia-back.webp";
@@ -86,7 +87,11 @@ export default function Home() {
               <span aria-current="true" title="Norsk">NO</span>
               <button type="button" disabled aria-label="Engelsk, kommer senere" title="Engelsk kommer senere">EN</button>
             </fieldset>
-            <CartPreview />
+            <CartPreview>
+              {process.env.NODE_ENV === "development" && (
+                <ShippingExample coffeeName={coffees[0].name} unitPrice={coffees[0].vippsPrice} />
+              )}
+            </CartPreview>
           </div>
         </div>
       </header>
