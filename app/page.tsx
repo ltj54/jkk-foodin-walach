@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { pageAnchors } from "./anchors";
+import { CartPreview } from "./cart-preview";
+import { ContactForm } from "./contact-form";
 import blackGoldPhoto from "./assets/black-gold.webp";
 import coffeeinaPhoto from "./assets/coffeeina.webp";
 import logo from "./assets/jkk-logo.webp";
@@ -58,7 +60,16 @@ export default function Home() {
           <nav aria-label="Hovedmeny">
             <a href={`#${pageAnchors.coffee}`}>Kaffen</a>
             <a href={`#${pageAnchors.about}`}>Om oss</a>
+            <a href={`#${pageAnchors.contact}`}>Kontakt</a>
           </nav>
+          <div className="topbar-tools">
+            <fieldset className="language-picker" aria-label="Språk">
+              <span aria-current="true" title="Norsk">NO</span>
+              <button type="button" disabled aria-label="Engelsk, kommer senere" title="Engelsk kommer senere">EN?</button>
+              <button type="button" disabled aria-label="Polsk, kommer senere" title="Polsk kommer senere">PL?</button>
+            </fieldset>
+            <CartPreview />
+          </div>
         </div>
       </header>
       <main id={pageAnchors.content} tabIndex={-1}>
@@ -127,6 +138,7 @@ export default function Home() {
             </p>
           </div>
         </section>
+        <ContactForm />
       </main>
       <footer className="wrap footer">
         <address className="company-details">

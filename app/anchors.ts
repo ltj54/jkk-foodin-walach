@@ -3,5 +3,6 @@ export const pageAnchors = {
   content: "innhold",
   coffee: "kaffen",
   about: "om",
+  contact: "kontakt",
   vipps: "vipps",
 } as const;
