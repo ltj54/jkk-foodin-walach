@@ -29,7 +29,10 @@ export function PackagingTurner({ front, back }: Readonly<{ front: StaticImageDa
   return (
     <div className="packaging-preview">
       <button className="packaging-image-toggle" type="button" aria-label={switchSide} title={switchSide} onClick={flipImage}>
-        {images}
+        <span className="packaging-thumbnail">{images}</span>
+        <span className="packaging-side-hint" aria-hidden="true">
+          {showingBack ? "↻ Vis forsiden" : "↻ Vis baksiden"}
+        </span>
       </button>
       <button
         className="packaging-size-button packaging-enlarge"

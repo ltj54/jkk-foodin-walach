@@ -1,44 +1,27 @@
 import Image from "next/image";
+import Link from "next/link";
 import { pageAnchors } from "./anchors";
-import { CartPreview } from "./cart-preview";
-import { ContactForm, ContactTrigger } from "./contact-form";
+import { BusinessContact } from "./business-contact";
+import { AddCoffee, Cart, CartProvider } from "./cart-preview";
+import { contactEmail } from "./contact";
 import { PackagingTurner } from "./packaging-turner";
-import { ShippingExample } from "./shipping-example";
 import blackGoldPhoto from "./assets/black-gold.webp";
 import coffeeinaPhoto from "./assets/coffeeina.webp";
 import harmoniaBack from "./assets/harmonia-back.webp";
 import harmoniaPhoto from "./assets/harmonia.webp";
 import logo from "./assets/jkk-logo.webp";
 import synergiaPhoto from "./assets/synergia.webp";
-import vippsQr from "./assets/vipps-qr.png";
 import espresso from "./espresso.webp";
 
-const vippsUrl = "https://qr.vipps.no/vp/cNrbz9kcM";
+const contactLink = `mailto:${contactEmail}`;
 
 const coffees = [
-  {
-    slug: "coffeeina",
-    name: "Coffeeina",
-    blend: "100 % robusta",
-    description: "Kraftig aroma og høyt koffeininnhold. Passer til espresso og kaffe med melk.",
-    color: "rust",
-    vippsPrice: 330,
-    photo: coffeeinaPhoto,
-  },
-  {
-    slug: "synergia",
-    name: "Synergia",
-    blend: "50 % arabika · 50 % robusta",
-    description: "Fyldig kropp og crema som holder seg. God til espresso og kaffe med melk.",
-    color: "umber",
-    vippsPrice: 360,
-    photo: synergiaPhoto,
-  },
   {
     slug: "black-gold",
     name: "Black Gold",
     blend: "100 % arabika",
-    description: "Intens aroma, mild smak og lav syrlighet.",
+    taste: "Mild og lite syrlig",
+    description: "Rik aroma fra brente arabikabønner.",
     color: "gold",
     vippsPrice: 360,
     photo: blackGoldPhoto,
@@ -47,10 +30,31 @@ const coffees = [
     slug: "harmonia",
     name: "Harmonia",
     blend: "70 % arabika · 30 % robusta",
-    description: "Fyldig smak og balansert styrke. Passer godt til kaffe med melk.",
+    taste: "Balansert og fyldig",
+    description: "Passer godt til kaffe med melk.",
     color: "olive",
     vippsPrice: 360,
     photo: harmoniaPhoto,
+  },
+  {
+    slug: "synergia",
+    name: "Synergia",
+    blend: "50 % arabika · 50 % robusta",
+    taste: "Fyldig med god crema",
+    description: "God til espresso og kaffe med melk.",
+    color: "umber",
+    vippsPrice: 360,
+    photo: synergiaPhoto,
+  },
+  {
+    slug: "coffeeina",
+    name: "Coffeeina",
+    blend: "100 % robusta",
+    taste: "Kraftig aroma",
+    description: "Passer til espresso og kaffe med melk.",
+    color: "rust",
+    vippsPrice: 330,
+    photo: coffeeinaPhoto,
   },
 ] as const;
 
@@ -66,7 +70,7 @@ function renderCoffeeArtwork(coffee: (typeof coffees)[number]) {
 
 export default function Home() {
   return (
-    <>
+    <CartProvider products={coffees.map(({ slug, name, vippsPrice }) => ({ slug, name, vippsPrice }))}>
       <a className="skip" href={`#${pageAnchors.content}`}>Gå til hovedinnhold</a>
       <header className="site-header">
         <div className="wrap topbar">
@@ -80,18 +84,13 @@ export default function Home() {
             <a href={`#${pageAnchors.coffee}`}>Kaffen</a>
             <a href={`#${pageAnchors.business}`}>Bedrift</a>
             <a href={`#${pageAnchors.about}`}>Om oss</a>
-            <ContactTrigger className="nav-contact">Kontakt</ContactTrigger>
           </nav>
           <div className="topbar-tools">
             <fieldset className="language-picker" aria-label="Språk">
               <span aria-current="true" title="Norsk">NO</span>
               <button type="button" disabled aria-label="Engelsk, kommer senere" title="Engelsk kommer senere">EN</button>
             </fieldset>
-            <CartPreview>
-              {process.env.NODE_ENV === "development" && (
-                <ShippingExample coffeeName={coffees[0].name} unitPrice={coffees[0].vippsPrice} />
-              )}
-            </CartPreview>
+            <Cart formId={process.env.ORDER_FORM_ID?.trim()} />
           </div>
         </div>
       </header>
@@ -119,20 +118,19 @@ export default function Home() {
               Ta kontakt for et uforpliktende tilbud eller en prat om samarbeid.
             </p>
           </div>
-          <ContactTrigger className="action">Kontakt oss</ContactTrigger>
+          <BusinessContact formId={process.env.BUSINESS_FORM_ID?.trim()} />
         </section>
-        <section className="wrap vipps-preview" id={pageAnchors.vipps} aria-labelledby="vipps-tittel">
+        <section className="wrap order-info" id={pageAnchors.order} aria-labelledby="bestilling-tittel">
           <div>
-            <h2 id="vipps-tittel">Se kaffeutvalget i Vipps</h2>
-            <a className="action" href={vippsUrl}>Åpne Vipps</a>
-            <p className="vipps-scan-hint">Ser du siden på PC? Skann koden med mobilkameraet.</p>
+            <h2 id="bestilling-tittel">Slik bestiller du</h2>
+            <p>Legg kaffen i handlekurven. Når vi mottar forespørselen, bekrefter vi totalprisen og sender deg en betalingslenke fra Vipps. Du kan betale med Vipps eller kort.</p>
+            <p><strong>Frakt i Norge.</strong> Maks 200 kr til og med 6 kg. Fri frakt over 6 kg.</p>
           </div>
-          <Image className="vipps-qr" src={vippsQr} alt="Vipps-QR-kode for menyen til JKK FoodIn Coffee" />
         </section>
         <section className="wrap selection" id={pageAnchors.coffee} aria-labelledby="kaffe-tittel">
           <div className="section-heading">
             <h2 id="kaffe-tittel">Kaffeutvalget</h2>
-            <p>Brente, hele kaffebønner</p>
+            <p>Hele kaffebønner fra mild til kraftig smak</p>
           </div>
           <ul className="range">
             {coffees.map((coffee) => (
@@ -142,17 +140,24 @@ export default function Home() {
                 </div>
                 <div className="coffee-copy">
                   <h3>{coffee.name}</h3>
-                  <p className="blend">{coffee.blend}</p>
+                  <p className="coffee-taste">{coffee.taste}</p>
                   <p>{coffee.description}</p>
+                  <p className="blend">{coffee.blend}</p>
                   <p className="coffee-price">
                     <strong>{coffee.vippsPrice}&nbsp;kr</strong>
                     <span>1&nbsp;kg</span>
                   </p>
+                  <AddCoffee product={{ slug: coffee.slug, name: coffee.name, vippsPrice: coffee.vippsPrice }} />
                 </div>
               </li>
             ))}
           </ul>
-          <p className="selection-note">Posestørrelser og priser fra Vipps.</p>
+          <details className="coffee-labels">
+            <summary>Produktopplysninger</summary>
+            <p>Brente, hele kaffebønner. Nettovekt 1 kg per pose. Blandingen står på hvert produktkort.</p>
+            <p>Produsert i Polen av Momentum Sp. z o.o., Boczna 4, 83-010 Straszyn. JKK FoodIn Walach er importør i Norge.</p>
+            <p>Se toppen av posen for best før-dato. Emballasjen sorteres som restavfall.</p>
+          </details>
         </section>
         <section className="about" id={pageAnchors.about} aria-labelledby="om-tittel">
           <div className="wrap about-inner">
@@ -173,17 +178,20 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <ContactForm />
       </main>
       <footer className="wrap footer">
-        <address className="company-details">
+        <address className="company-details" id={pageAnchors.contact}>
           <span>Importør og distributør i Norge:</span>
           <span className="brand">JKK FoodIn Walach</span>
           <span>Hesteskoen 9<br />3647 Hvittingfoss, Norge</span>
           <span>Org.nr.: 938&nbsp;706&nbsp;883</span>
+          <a href={contactLink}>{contactEmail}</a>
         </address>
-        <span className="footer-note">Nettsideskisse til gjennomgang</span>
+        <div className="footer-links">
+          <Link href="/personvern/">Personvern</Link>
+          <span className="footer-note">Nettsideskisse til gjennomgang</span>
+        </div>
       </footer>
-    </>
+    </CartProvider>
   );
 }

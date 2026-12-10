@@ -5,5 +5,5 @@ export const pageAnchors = {
   business: "bedrift",
   about: "om",
   contact: "kontakt",
-  vipps: "vipps",
+  order: "bestilling",
 } as const;

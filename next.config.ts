@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 import { fileURLToPath } from "node:url";
 
-const basePath = "/jkk-foodin-walach";
+const basePath = process.env.SITE_AT_ROOT === "1" ? "" : "/jkk-foodin-walach";
 const config: NextConfig = {
   basePath,
   trailingSlash: true,
@@ -15,6 +15,7 @@ const config: NextConfig = {
 
 export default function nextConfig(phase: string): NextConfig {
   if (phase === PHASE_DEVELOPMENT_SERVER) {
+    if (!basePath) return config;
     return {
       ...config,
       redirects() {
