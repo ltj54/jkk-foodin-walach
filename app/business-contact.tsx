@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRef, useState } from "react";
 import { pageAnchors } from "./anchors";
 import { useCart } from "./cart-preview";
@@ -11,6 +10,8 @@ export function BusinessContact({ formId }: Readonly<{ formId?: string }>) {
   const [includeCart, setIncludeCart] = useState(false);
   const { lines } = useCart();
   const cartItems = lines.map(({ name, quantity }) => `${quantity} × ${name} (1 kg)`);
+  const hasCartItems = cartItems.length > 0;
+  const attachCart = hasCartItems && includeCart;
   const subject = "Bedriftsforespørsel – JKK FoodIn";
 
   return (
@@ -52,13 +53,11 @@ export function BusinessContact({ formId }: Readonly<{ formId?: string }>) {
             <span>Melding</span>
             <textarea name="Melding" rows={4} required />
           </label>
-          {cartItems.length > 0 && (
-            <label className="include-cart">
-              <input type="checkbox" checked={includeCart} onChange={(event) => setIncludeCart(event.currentTarget.checked)} />
-              <span>Legg ved varer fra handlekurven</span>
-            </label>
-          )}
-          {includeCart && cartItems.length > 0 && (
+          <label className="include-cart">
+            <input type="checkbox" checked={attachCart} disabled={!hasCartItems} onChange={(event) => setIncludeCart(event.currentTarget.checked)} />
+            <span>{hasCartItems ? "Legg ved varer fra handlekurven" : "Legg ved varer fra handlekurven (0)"}</span>
+          </label>
+          {attachCart && (
             <>
               <ul className="business-cart-items">
                 {cartItems.map((item) => <li key={item}>{item}</li>)}
@@ -66,7 +65,6 @@ export function BusinessContact({ formId }: Readonly<{ formId?: string }>) {
               <input type="hidden" name="Handlekurv" value={cartItems.join("\r\n")} />
             </>
           )}
-          <Link className="form-privacy" href="/personvern/" target="_blank" rel="noopener" aria-label="Personvern (åpnes i ny fane)">Personvern</Link>
         </RequestForm>
       </dialog>
     </>
