@@ -343,35 +343,43 @@ h3 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
 .coffee-order-count { min-height: 1.25rem; color: var(--muted); font-size: .82rem; }
 
 .coffee-art {
-  --art: #e9c4b6;
   display: flex;
   align-items: center;
   justify-content: center;
   aspect-ratio: 1.25;
   min-height: 10.5rem;
   overflow: hidden;
-  background: var(--art);
+  background:
+    radial-gradient(ellipse at 35% 16%, #fff4e4, transparent 72%),
+    linear-gradient(150deg, #e5d4c0, #b99a80);
 }
 
-.coffee-art[data-color="umber"] { --art: #e7d1bf; }
-.coffee-art[data-color="gold"] { --art: #ecdcb4; }
-.coffee-art[data-color="olive"] { --art: #e1e0c8; }
-
-.coffee-photo {
-  width: auto;
+.coffee-photo-frame {
+  display: block;
   max-width: calc(100% - 1rem);
   height: calc(100% - 2.65rem);
   align-self: flex-start;
   margin-top: .5rem;
-  min-height: 0;
+}
+
+.coffee-photo-frame, .packaging-thumbnail {
+  filter: contrast(1.04) saturate(1.08) drop-shadow(-1px -1px 1px #fff4df8c) drop-shadow(2px 5px 7px #46281854);
+}
+
+.coffee-photo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 100%;
   object-fit: contain;
   clip-path: inset(1% 1.1% 1.2% round 5% / 2.8%);
 }
 
 .packaging-preview { position: relative; width: 100%; height: 100%; }
-.packaging-image-toggle, .packaging-detail-toggle { position: relative; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.packaging-open, .packaging-image-toggle, .packaging-detail-toggle { position: relative; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.packaging-open { display: flex; justify-content: center; width: 100%; height: 100%; cursor: zoom-in; }
 .packaging-image-toggle { display: grid; grid-template-rows: minmax(0, 1fr) auto; width: 100%; height: 100%; }
-.packaging-image-toggle:focus-visible { outline-offset: -.25rem; }
+.packaging-open:focus-visible, .packaging-image-toggle:focus-visible { outline-offset: -.25rem; }
 .packaging-thumbnail { position: relative; }
 .packaging-side-hint {
   justify-self: center;
@@ -435,7 +443,9 @@ h3 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
 
 .packaging-dialog::backdrop, .contact-dialog::backdrop { background: #21141180; }
 .packaging-dialog-header, .contact-dialog-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-.packaging-detail-toggle { display: block; width: min(100%, 24rem); aspect-ratio: 304 / 597; margin: .85rem auto 0; }
+.packaging-detail-toggle, .packaging-detail-photo { display: block; width: min(100%, 24rem); margin: .85rem auto 0; }
+.packaging-detail-toggle { aspect-ratio: 304 / 597; }
+.packaging-detail-photo { height: auto; }
 .packaging-detail-toggle .packaging-label-image { width: 100%; height: auto; }
 
 @media (prefers-reduced-motion: reduce) {

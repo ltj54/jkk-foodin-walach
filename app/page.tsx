@@ -4,7 +4,7 @@ import { pageAnchors } from "./anchors";
 import { BusinessContact } from "./business-contact";
 import { AddCoffee, Cart, CartProvider } from "./cart-preview";
 import { contactEmail } from "./contact";
-import { PackagingTurner } from "./packaging-turner";
+import { PackagingPreview } from "./packaging-preview";
 import blackGoldPhoto from "./assets/black-gold.webp";
 import coffeeinaPhoto from "./assets/coffeeina.webp";
 import harmoniaBack from "./assets/harmonia-back.webp";
@@ -22,7 +22,6 @@ const coffees = [
     blend: "100 % arabika",
     taste: "Mild og lite syrlig",
     description: "Rik aroma fra brente arabikabønner.",
-    color: "gold",
     vippsPrice: 360,
     photo: blackGoldPhoto,
   },
@@ -32,7 +31,6 @@ const coffees = [
     blend: "70 % arabika · 30 % robusta",
     taste: "Balansert og fyldig",
     description: "Passer godt til kaffe med melk.",
-    color: "olive",
     vippsPrice: 360,
     photo: harmoniaPhoto,
   },
@@ -42,7 +40,6 @@ const coffees = [
     blend: "50 % arabika · 50 % robusta",
     taste: "Fyldig med god crema",
     description: "God til espresso og kaffe med melk.",
-    color: "umber",
     vippsPrice: 360,
     photo: synergiaPhoto,
   },
@@ -52,21 +49,10 @@ const coffees = [
     blend: "100 % robusta",
     taste: "Kraftig aroma",
     description: "Passer til espresso og kaffe med melk.",
-    color: "rust",
     vippsPrice: 330,
     photo: coffeeinaPhoto,
   },
 ] as const;
-
-function renderCoffeeArtwork(coffee: (typeof coffees)[number]) {
-  if (coffee.slug === "harmonia") {
-    return <PackagingTurner front={coffee.photo} back={harmoniaBack} />;
-  }
-
-  return (
-    <Image className="coffee-photo" src={coffee.photo} alt={`Posegrafikk for Momentum Coffee ${coffee.name}`} />
-  );
-}
 
 export default function Home() {
   return (
@@ -135,8 +121,8 @@ export default function Home() {
           <ul className="range">
             {coffees.map((coffee) => (
               <li className="coffee" key={coffee.slug}>
-                <div className="coffee-art" data-color={coffee.color}>
-                  {renderCoffeeArtwork(coffee)}
+                <div className="coffee-art">
+                  <PackagingPreview slug={coffee.slug} name={coffee.name} front={coffee.photo} back={coffee.slug === "harmonia" ? harmoniaBack : undefined} />
                 </div>
                 <div className="coffee-copy">
                   <h3>{coffee.name}</h3>
