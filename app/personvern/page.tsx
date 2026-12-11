@@ -10,7 +10,7 @@ export default function PrivacyPage() {
       <Link href="/">← Tilbake til forsiden</Link>
       <h1>Personvern</h1>
       <p>JKK FoodIn Walach (org.nr. 938 706 883) er behandlingsansvarlig. Du kan kontakte oss på <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>
-      <p>Vi trenger navn, e-post, adresse og varevalg for å avtale og gjennomføre kjøpet. Vi bruker kontaktopplysninger og meldinger fra bedrifter for å svare på forespørsler. Grunnlaget er vår berettigede interesse i å følge opp henvendelser.</p>
+      <p>Vi trenger navn, e-post, adresse og varevalg for å avtale og gjennomføre kjøpet. Mobilnummer er valgfritt og kan brukes til å kontakte deg om bestillingen eller leveringen. Vi bruker kontaktopplysninger og meldinger fra bedrifter for å svare på forespørsler. Grunnlaget er vår berettigede interesse i å følge opp henvendelser.</p>
       <p>Når et skjema er aktivert, videresender FormSubmit.co innsendingen til Gmail og lagrer den i 30 dager. Vipps håndterer betalingen, og fraktselskapet får opplysningene som trengs for å levere. GitHub Pages logger IP-adressen ved besøk av sikkerhetshensyn.</p>
       <p>Handlekurven lagrer varevalg og antall i nettleseren til du fjerner varene eller sletter nettleserdataene.</p>
       <p>Lagringstiden hos oss avhenger av om henvendelsen er avsluttet og hva som trengs for å følge opp kjøp og reklamasjoner. Vi oppbevarer regnskapsopplysninger så lenge bokføringsreglene krever.</p>

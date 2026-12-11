@@ -126,6 +126,10 @@ export function Cart({ formId }: Readonly<{ formId?: string }>) {
                   <input name="email" type="email" autoComplete="email" required />
                 </label>
                 <label>
+                  <span>Mobilnummer (valgfritt)</span>
+                  <input name="Mobilnummer" type="tel" autoComplete="tel" />
+                </label>
+                <label>
                   <span>Gateadresse</span>
                   <input name="Gateadresse" autoComplete="shipping address-line1" required />
                 </label>
