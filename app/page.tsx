@@ -7,7 +7,6 @@ import { contactEmail } from "./contact";
 import { PackagingPreview } from "./packaging-preview";
 import blackGoldPhoto from "./assets/black-gold.webp";
 import coffeeinaPhoto from "./assets/coffeeina.webp";
-import harmoniaBack from "./assets/harmonia-back.webp";
 import harmoniaPhoto from "./assets/harmonia.webp";
 import logo from "./assets/jkk-logo.webp";
 import synergiaPhoto from "./assets/synergia.webp";
@@ -122,7 +121,7 @@ export default function Home() {
             {coffees.map((coffee) => (
               <li className="coffee" key={coffee.slug}>
                 <div className="coffee-art">
-                  <PackagingPreview slug={coffee.slug} name={coffee.name} front={coffee.photo} back={coffee.slug === "harmonia" ? harmoniaBack : undefined} />
+                  <PackagingPreview slug={coffee.slug} name={coffee.name} front={coffee.photo} />
                 </div>
                 <div className="coffee-copy">
                   <h3>{coffee.name}</h3>
