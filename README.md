@@ -15,6 +15,8 @@ Norsk ligger på forsiden og engelsk på `/en/`, under samme prosjektsti på Git
 - Aktiver Pages med GitHub Actions som kilde før første bevisste push til `main`. Workflowen bygger og publiserer `out/`. Lokal oppstart og bygg gjør ingen commit eller push. Senere endringer publiseres bare etter uttrykkelig bestilling fra Lars.
 - Oppsettet velger ikke butikkplattform, betalingsleverandør eller endelig domene.
 
+Forhåndsvisningen kan kobles til et eget domene via **Settings → Pages → Custom domain** før DNS endres hos domeneforhandleren. Workflowen leser Pages-adressen og bygger til dokumentroten når adressen ikke har en prosjektsti. Send-knappene og søkemotorindeksering forblir deaktivert i Pages-bygget. Når DNS peker riktig, verifiser HTTPS og begge språkene. [GitHub Pages om eget domene](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+
 ## Eget domene
 
 Bygg med `SITE_AT_ROOT=1` og sett `SITE_URL` til den endelige HTTPS-adressen, for eksempel `https://jkkfoodin.example/`. `SITE_URL` brukes til sidens kanoniske adresse, skjemaadressen hos FormSubmit og returen til bekreftelsessiden. Last innholdet i `out/` opp til dokumentroten på webhotellet.
