@@ -1,6 +1,6 @@
 # JKK FoodIn – nettsideskisse
 
-Statisk forhåndsvisning for den norske importøren JKK FoodIn. Produktkortene viser priser fra Vipps. Lenken og QR-koden åpner den eksisterende menyen til JKK FoodIn Coffee, der kunden velger varer og betaler.
+Statisk nettsted for JKK FoodIn med kaffeutvalg, handlekurv og skjemaer for bestillinger og bedriftsforespørsler. JKK bekrefter totalprisen og sender betalingslenken fra Vipps manuelt.
 
 ## Lokalt
 
@@ -13,10 +13,12 @@ Krever Node 24 og npm. Kjør `npm ci` og `npm run dev` fra prosjektroten. Intell
 - Aktiver Pages med GitHub Actions som kilde før første bevisste push til `main`. Workflowen bygger og publiserer `out/`. Lokal oppstart og bygg gjør ingen commit eller push. Senere endringer publiseres bare etter uttrykkelig bestilling fra Lars.
 - Oppsettet velger ikke butikkplattform, betalingsleverandør eller endelig domene.
 
-## FormSubmit
+## Eget domene
 
-GitHub Pages viser forhåndsvisningen med deaktiverte sendeknapper. For lokal testing eller et driftsbygg angis `ORDER_FORM_ID` og `BUSINESS_FORM_ID` med verifiserte FormSubmit-ID-er. Oppgi også `NEXT_PUBLIC_FORMSUBMIT_FORM_URL` med den fullstendige forsiden, inkludert eventuell prosjektsti. Den brukes som skjemaadresse hos FormSubmit og som grunnlag for returen til bekreftelsessiden. Bruk `.env.local` for lokale verdier og miljøvariabler ved bygg på driftshosten.
+Bygg med `SITE_AT_ROOT=1` og sett `SITE_URL` til den endelige HTTPS-adressen, for eksempel `https://jkkfoodin.example/`. `SITE_URL` brukes til sidens kanoniske adresse, skjemaadressen hos FormSubmit og returen til bekreftelsessiden. Last innholdet i `out/` opp til dokumentroten på webhotellet.
+
+Sett `ORDER_FORM_ID` og `BUSINESS_FORM_ID` for skjemaene som skal aktiveres. FormSubmit må verifiseres på det endelige domenet. For lokal testing av GitHub-oppsettet brukes den fullstendige forhåndsvisningsadressen som `NEXT_PUBLIC_FORMSUBMIT_FORM_URL` i `.env.local`. GitHub Pages-bygget viser skissen med deaktiverte sendeknapper og `noindex`.
 
 ## Lokalt kundeunderlag
 
-`private/` er ignorert av Git og brukes til vedlegg, rå e-post, interne notater og kravspesifikasjonen `private/KRAVSPESIFIKASJON.md`. `AVTALEUTKAST_NETTSIDE_OG_DRIFT.md` er et lokalt, ignorert utkast. Webversjonene av logoen, posebildene og Vipps-QR-koden som brukes i forhåndsvisningen, ligger i `app/assets/`.
+`private/` er ignorert av Git og brukes til vedlegg, rå e-post, interne notater og kravspesifikasjonen `private/KRAVSPESIFIKASJON.md`. `AVTALEUTKAST_NETTSIDE_OG_DRIFT.md` er et lokalt, ignorert utkast. Webversjonene av logoen og posebildene ligger i `app/assets/`.

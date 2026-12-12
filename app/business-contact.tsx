@@ -5,7 +5,7 @@ import { pageAnchors } from "./anchors";
 import { useCart } from "./cart-preview";
 import { RequestForm } from "./request-form";
 
-export function BusinessContact({ formId }: Readonly<{ formId?: string }>) {
+export function BusinessContact({ formId, formUrl }: Readonly<{ formId?: string; formUrl?: string }>) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [includeCart, setIncludeCart] = useState(false);
   const { lines } = useCart();
@@ -36,7 +36,7 @@ export function BusinessContact({ formId }: Readonly<{ formId?: string }>) {
             <span aria-hidden="true">×</span>
           </button>
         </div>
-        <RequestForm className="business-request" formId={formId} subject={subject}>
+        <RequestForm className="business-request" formId={formId} formUrl={formUrl} subject={subject}>
           <label>
             <span>Bedrift</span>
             <input name="Bedrift" autoComplete="organization" required />

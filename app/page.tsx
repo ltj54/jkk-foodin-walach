@@ -1,16 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { pageAnchors } from "./anchors";
 import { BusinessContact } from "./business-contact";
 import { AddCoffee, Cart, CartProvider } from "./cart-preview";
 import { contactEmail } from "./contact";
 import { PackagingPreview } from "./packaging-preview";
+import { formUrl, siteUrl } from "./site-config";
 import blackGoldPhoto from "./assets/black-gold.webp";
 import coffeeinaPhoto from "./assets/coffeeina.webp";
 import harmoniaPhoto from "./assets/harmonia.webp";
 import logo from "./assets/jkk-logo.webp";
 import synergiaPhoto from "./assets/synergia.webp";
 import espresso from "./espresso.webp";
+import espressoMobile from "./espresso-mobile.webp";
+
+export const metadata: Metadata = siteUrl ? { alternates: { canonical: "/" } } : {};
 
 const contactLink = `mailto:${contactEmail}`;
 
@@ -75,7 +80,7 @@ export default function Home() {
               <span aria-current="true" title="Norsk">NO</span>
               <button type="button" disabled aria-label="Engelsk, kommer senere" title="Engelsk kommer senere">EN</button>
             </fieldset>
-            <Cart formId={process.env.ORDER_FORM_ID?.trim()} />
+            <Cart formId={formUrl ? process.env.ORDER_FORM_ID?.trim() : undefined} formUrl={formUrl} />
           </div>
         </div>
       </header>
@@ -91,9 +96,14 @@ export default function Home() {
               Utforsk kaffen <span aria-hidden="true">↘</span>
             </a>
           </div>
-          <div className="hero-photo">
-            <Image src={espresso} alt="Espresso med gyllen crema, servert i en lys kopp" sizes="(max-width: 700px) 100vw, 55vw" preload />
-          </div>
+          <picture className="hero-photo">
+            <source
+              media="(max-width: 43.75rem)"
+              srcSet={`${espressoMobile.src} ${espressoMobile.width}w, ${espresso.src} ${espresso.width}w`}
+              sizes="93vw"
+            />
+            <Image src={espresso} alt="Espresso med gyllen crema, servert i en lys kopp" loading="eager" fetchPriority="high" />
+          </picture>
         </section>
         <section className="wrap business" id={pageAnchors.business} aria-labelledby="bedrift-tittel">
           <div>
@@ -103,7 +113,7 @@ export default function Home() {
               Ta kontakt for et uforpliktende tilbud eller en prat om samarbeid.
             </p>
           </div>
-          <BusinessContact formId={process.env.BUSINESS_FORM_ID?.trim()} />
+          <BusinessContact formId={formUrl ? process.env.BUSINESS_FORM_ID?.trim() : undefined} formUrl={formUrl} />
         </section>
         <section className="wrap order-info" id={pageAnchors.order} aria-labelledby="bestilling-tittel">
           <div>
@@ -174,7 +184,7 @@ export default function Home() {
         </address>
         <div className="footer-links">
           <Link href="/personvern/">Personvern</Link>
-          <span className="footer-note">Nettsideskisse til gjennomgang</span>
+          {!siteUrl && <span className="footer-note">Nettsideskisse til gjennomgang</span>}
         </div>
       </footer>
     </CartProvider>

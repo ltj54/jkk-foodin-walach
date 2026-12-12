@@ -55,7 +55,7 @@ export function AddCoffee({ product }: Readonly<{ product: Product }>) {
   );
 }
 
-export function Cart({ formId }: Readonly<{ formId?: string }>) {
+export function Cart({ formId, formUrl }: Readonly<{ formId?: string; formUrl?: string }>) {
   const dialog = useRef<HTMLDialogElement>(null);
   const { lines, changeQuantity } = useCart();
   const totalBags = lines.reduce((total, { quantity }) => total + quantity, 0);
@@ -113,7 +113,7 @@ export function Cart({ formId }: Readonly<{ formId?: string }>) {
                 <div><dt>Varesum ({totalBags} kg)</dt><dd>{currency.format(subtotal)} kr</dd></div>
                 <div><dt>Frakt i Norge</dt><dd aria-live="polite">{shipping}</dd></div>
               </dl>
-              <RequestForm className="cart-request" formId={formId} subject={orderSubject}>
+              <RequestForm className="cart-request" formId={formId} formUrl={formUrl} subject={orderSubject}>
                 <h3>Bestillingsforespørsel</h3>
                 <p>JKK bekrefter totalprisen og sender en betalingslenke fra Vipps. Du kan betale med Vipps eller kort.</p>
                 <input type="hidden" name="Ordre" value={orderSummary} />

@@ -2,13 +2,13 @@
 
 import type { ReactNode } from "react";
 
-type RequestFormProps = Readonly<{ children: ReactNode; className: string; formId?: string; subject: string }>;
+type RequestFormProps = Readonly<{ children: ReactNode; className: string; formId?: string; formUrl?: string; subject: string }>;
 
-export function RequestForm({ children, className, formId, subject }: RequestFormProps) {
+export function RequestForm({ children, className, formId, formUrl, subject }: RequestFormProps) {
   const action = formId ? `https://formsubmit.co/${encodeURIComponent(formId)}` : undefined;
-  const formUrl = process.env.NEXT_PUBLIC_FORMSUBMIT_FORM_URL?.trim();
-  const confirmationUrl = action && formUrl
-    ? new URL("foresporsel-sendt/", `${formUrl.replace(/\/+$/, "")}/`).href
+  const baseUrl = formUrl && !formUrl.endsWith("/") ? `${formUrl}/` : formUrl;
+  const confirmationUrl = action && baseUrl
+    ? new URL("foresporsel-sendt/", baseUrl).href
     : undefined;
 
   return (
