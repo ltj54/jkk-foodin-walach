@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Personvern – JKK FoodIn" };
 
 export default function PrivacyPage() {
   return (
-    <main className="wrap privacy-page">
+    <main className="wrap content-page">
       <Link href="/">← Tilbake til forsiden</Link>
       <h1>Personvern</h1>
       <p>JKK FoodIn Walach (org.nr. 938 706 883) er behandlingsansvarlig. Du kan kontakte oss på <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>
