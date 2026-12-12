@@ -3,6 +3,8 @@
 import { createContext, useContext, useMemo, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { pageAnchors } from "./anchors";
 import { emptyCart, parseCart, readCart, subscribeToCart, updateCart } from "./cart-storage";
+import { commerceCopy } from "./commerce-copy";
+import type { Language } from "./languages";
 import { RequestForm } from "./request-form";
 
 type Product = Readonly<{ slug: string; name: string; vippsPrice: number }>;
@@ -11,7 +13,8 @@ type CartLine = Product & Readonly<{ quantity: number }>;
 type CartState = Readonly<{ quantities: Quantities; lines: readonly CartLine[]; changeQuantity: (slug: string, change: number) => void }>;
 
 const CartContext = createContext<CartState | null>(null);
-const currency = new Intl.NumberFormat("nb-NO");
+const norwegianCurrency = new Intl.NumberFormat("nb-NO");
+const englishCurrency = new Intl.NumberFormat("en-GB");
 const orderSubject = "Bestillingsforespørsel – JKK FoodIn";
 
 export function useCart() {
@@ -41,31 +44,40 @@ export function CartProvider({ children, products }: Readonly<{ children: ReactN
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
 
-export function AddCoffee({ product }: Readonly<{ product: Product }>) {
+export function AddCoffee({ product, language }: Readonly<{ product: Product; language: Language }>) {
+  const copy = commerceCopy[language];
   const { quantities, changeQuantity } = useCart();
   const quantity = quantities[product.slug] ?? 0;
 
   return (
     <div className="coffee-order">
-      <button className="action" type="button" aria-label={`Legg til én pose ${product.name}`} onClick={() => changeQuantity(product.slug, 1)}>
-        Legg til <span aria-hidden="true">+</span>
+      <button className="action" type="button" aria-label={copy.addBag(product.name)} onClick={() => changeQuantity(product.slug, 1)}>
+        {copy.add} <span aria-hidden="true">+</span>
       </button>
-      <span className="coffee-order-count" aria-live="polite">{quantity > 0 && `${quantity} i kurven`}</span>
+      <span className="coffee-order-count" aria-live="polite">{quantity > 0 && `${quantity} ${copy.inCart}`}</span>
     </div>
   );
 }
 
-export function Cart({ formId, formUrl }: Readonly<{ formId?: string; formUrl?: string }>) {
+export function Cart({ formId, formUrl, language }: Readonly<{ formId?: string; formUrl?: string; language: Language }>) {
+  const copy = commerceCopy[language];
   const dialog = useRef<HTMLDialogElement>(null);
   const { lines, changeQuantity } = useCart();
   const totalBags = lines.reduce((total, { quantity }) => total + quantity, 0);
   const subtotal = lines.reduce((total, { quantity, vippsPrice }) => total + quantity * vippsPrice, 0);
-  const shipping = totalBags > 6 ? "Fri frakt" : "Maks 200 kr, bekreftes av JKK";
+  const freeDelivery = totalBags > 6;
+  const shipping = freeDelivery ? copy.freeDelivery : copy.deliveryCap;
+  const norwegianShipping = freeDelivery ? commerceCopy.nb.freeDelivery : commerceCopy.nb.deliveryCap;
   const orderSummary = [
-    ...lines.map(({ name, quantity, vippsPrice }) => `${quantity} × ${name} (1 kg) – ${currency.format(quantity * vippsPrice)} kr`),
-    `Varesum: ${currency.format(subtotal)} kr`,
-    `Frakt i Norge: ${shipping}`,
+    ...lines.map(({ name, quantity, vippsPrice }) => `${quantity} × ${name} (1 kg) – ${norwegianCurrency.format(quantity * vippsPrice)} kr`),
+    `Varesum: ${norwegianCurrency.format(subtotal)} kr`,
+    `Frakt i Norge: ${norwegianShipping}`,
   ].join("\r\n");
+
+  function formatPrice(amount: number) {
+    if (language === "en") return `${englishCurrency.format(amount)} NOK`;
+    return `${norwegianCurrency.format(amount)} kr`;
+  }
 
   return (
     <div className="cart">
@@ -77,64 +89,64 @@ export function Cart({ formId, formUrl }: Readonly<{ formId?: string; formUrl?: 
         onClick={() => dialog.current?.showModal()}
       >
         <span className="bag-icon" aria-hidden="true" />
-        <span>Handlekurv</span>
-        <span className="cart-count" aria-label={`${totalBags} poser`}>{totalBags}</span>
+        <span>{copy.cart}</span>
+        <span className="cart-count" aria-label={copy.count(totalBags)}>{totalBags}</span>
       </button>
       <dialog className="cart-drawer" id="handlekurv" ref={dialog} aria-labelledby="cart-title">
         <div className="cart-panel">
           <div className="cart-header">
-            <h2 id="cart-title">Handlekurv</h2>
-            <button className="cart-close" type="button" aria-label="Lukk handlekurven" onClick={() => dialog.current?.close()}>
+            <h2 id="cart-title">{copy.cart}</h2>
+            <button className="cart-close" type="button" aria-label={copy.closeCart} onClick={() => dialog.current?.close()}>
               ×
             </button>
           </div>
           {lines.length === 0 ? (
             <div className="cart-empty">
               <span className="bag-icon" aria-hidden="true" />
-              <p className="cart-status">Handlekurven er tom</p>
-              <a className="action" href={`#${pageAnchors.coffee}`} onClick={() => dialog.current?.close()}>Se kaffeutvalget</a>
+              <p className="cart-status">{copy.empty}</p>
+              <a className="action" href={`#${pageAnchors.coffee}`} onClick={() => dialog.current?.close()}>{copy.browse}</a>
             </div>
           ) : (
             <div className="cart-content">
               <ul className="cart-lines">
                 {lines.map(({ slug, name, quantity, vippsPrice }) => (
                   <li className="cart-line" key={slug}>
-                    <div><strong>{name}</strong><span>1 kg per pose</span></div>
-                    <strong>{currency.format(vippsPrice * quantity)} kr</strong>
+                    <div><strong>{name}</strong><span>{copy.unit}</span></div>
+                    <strong>{formatPrice(vippsPrice * quantity)}</strong>
                     <div className="cart-quantity">
-                      <button type="button" aria-label={`Fjern én pose ${name}`} onClick={() => changeQuantity(slug, -1)}>−</button>
+                      <button type="button" aria-label={copy.removeBag(name)} onClick={() => changeQuantity(slug, -1)}>−</button>
                       <span aria-live="polite">{quantity}</span>
-                      <button type="button" aria-label={`Legg til én pose ${name}`} onClick={() => changeQuantity(slug, 1)}>+</button>
+                      <button type="button" aria-label={copy.addBag(name)} onClick={() => changeQuantity(slug, 1)}>+</button>
                     </div>
                   </li>
                 ))}
               </ul>
               <dl className="cart-summary">
-                <div><dt>Varesum ({totalBags} kg)</dt><dd>{currency.format(subtotal)} kr</dd></div>
-                <div><dt>Frakt i Norge</dt><dd aria-live="polite">{shipping}</dd></div>
+                <div><dt>{copy.subtotal} ({totalBags} kg)</dt><dd>{formatPrice(subtotal)}</dd></div>
+                <div><dt>{copy.delivery}</dt><dd aria-live="polite">{shipping}</dd></div>
               </dl>
-              <RequestForm className="cart-request" formId={formId} formUrl={formUrl} subject={orderSubject}>
-                <h3>Bestillingsforespørsel</h3>
-                <p>JKK bekrefter totalprisen og sender en betalingslenke fra Vipps. Du kan betale med Vipps eller kort.</p>
+              <RequestForm className="cart-request" formId={formId} formUrl={formUrl} subject={orderSubject} language={language}>
+                <h3>{copy.order}</h3>
+                <p>{copy.payment}</p>
                 <input type="hidden" name="Ordre" value={orderSummary} />
                 <label>
-                  <span>Navn</span>
+                  <span>{copy.name}</span>
                   <input name="Navn" autoComplete="name" required />
                 </label>
                 <label>
-                  <span>E-post</span>
+                  <span>{copy.email}</span>
                   <input name="email" type="email" autoComplete="email" required />
                 </label>
                 <label>
-                  <span>Mobilnummer (valgfritt)</span>
+                  <span>{copy.phone}</span>
                   <input name="Mobilnummer" type="tel" autoComplete="tel" />
                 </label>
                 <label>
-                  <span>Gateadresse</span>
+                  <span>{copy.address}</span>
                   <input name="Gateadresse" autoComplete="shipping address-line1" required />
                 </label>
                 <label>
-                  <span>Postnummer</span>
+                  <span>{copy.postcode}</span>
                   <input
                     name="Postnummer"
                     autoComplete="shipping postal-code"
@@ -145,14 +157,14 @@ export function Cart({ formId, formUrl }: Readonly<{ formId?: string; formUrl?: 
                   />
                 </label>
                 <label>
-                  <span>Poststed</span>
+                  <span>{copy.city}</span>
                   <input name="Poststed" autoComplete="shipping address-level2" required />
                 </label>
               </RequestForm>
             </div>
           )}
         </div>
-        <button className="cart-backdrop" type="button" tabIndex={-1} aria-label="Lukk handlekurven fra bakgrunnen" onClick={() => dialog.current?.close()} />
+        <button className="cart-backdrop" type="button" tabIndex={-1} aria-label={copy.closeBackdrop} onClick={() => dialog.current?.close()} />
       </dialog>
     </div>
   );

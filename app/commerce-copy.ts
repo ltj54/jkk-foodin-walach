@@ -1,0 +1,28 @@
+export const commerceCopy = {
+  nb: {
+    add: "Legg til", inCart: "i kurven", cart: "Handlekurv", empty: "Handlekurven er tom", browse: "Se kaffeutvalget",
+    addBag: (name: string) => `Legg til én pose ${name}`,
+    removeBag: (name: string) => `Fjern én pose ${name}`,
+    count: (quantity: number) => `${quantity} ${quantity === 1 ? "pose" : "poser"}`,
+    closeCart: "Lukk handlekurven", closeBackdrop: "Lukk handlekurven fra bakgrunnen", unit: "1 kg per pose",
+    subtotal: "Varesum", delivery: "Frakt i Norge", freeDelivery: "Fri frakt", deliveryCap: "Maks 200 kr, bekreftes av JKK",
+    order: "Bestillingsforespørsel", payment: "JKK bekrefter totalprisen og sender en betalingslenke fra Vipps. Du kan betale med Vipps eller kort.",
+    name: "Navn", email: "E-post", phone: "Mobilnummer (valgfritt)", address: "Gateadresse", postcode: "Postnummer", city: "Poststed",
+    submit: "Send", contact: "Kontakt oss", closeContact: "Lukk kontakt", company: "Bedrift", contactPerson: "Kontaktperson", message: "Melding",
+    includeCart: "Legg ved varer fra handlekurven",
+    closePhoto: "Tilbake til normal visning", enlarge: (name: string) => `Forstørr ${name}-posen`, photo: (name: string) => `Forsideetiketten på ${name}-posen`,
+  },
+  en: {
+    add: "Add to cart", inCart: "in your cart", cart: "Cart", empty: "Your cart is empty", browse: "Browse coffees",
+    addBag: (name: string) => `Add one bag of ${name}`,
+    removeBag: (name: string) => `Remove one bag of ${name}`,
+    count: (quantity: number) => `${quantity} ${quantity === 1 ? "bag" : "bags"}`,
+    closeCart: "Close cart", closeBackdrop: "Close cart from the background", unit: "1 kg per bag",
+    subtotal: "Subtotal", delivery: "Delivery within Norway", freeDelivery: "Free delivery", deliveryCap: "Up to NOK 200, to be confirmed by JKK",
+    order: "Order request", payment: "JKK will confirm the total and send you a Vipps payment link. You can pay with Vipps or by card.",
+    name: "Name", email: "Email", phone: "Mobile number (optional)", address: "Street address", postcode: "Postcode", city: "Town or city",
+    submit: "Send", contact: "Contact us", closeContact: "Close contact form", company: "Company", contactPerson: "Contact person", message: "Message",
+    includeCart: "Include items from your cart",
+    closePhoto: "Close enlarged photo", enlarge: (name: string) => `Enlarge the ${name} bag`, photo: (name: string) => `Front label on the ${name} bag`,
+  },
+} as const;

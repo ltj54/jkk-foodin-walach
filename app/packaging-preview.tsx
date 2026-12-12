@@ -2,15 +2,18 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useRef } from "react";
+import { commerceCopy } from "./commerce-copy";
+import type { Language } from "./languages";
 
-type PackagingProps = Readonly<{ slug: string; name: string; front: StaticImageData }>;
+type PackagingProps = Readonly<{ slug: string; name: string; front: StaticImageData; language: Language }>;
 
-export function PackagingPreview({ slug, name, front }: PackagingProps) {
+export function PackagingPreview({ slug, name, front, language }: PackagingProps) {
+  const copy = commerceCopy[language];
   const detail = useRef<HTMLDialogElement>(null);
   const dialogId = `${slug}-visning`;
-  const closeLabel = "Tilbake til normal visning";
-  const enlargeLabel = `Forstørr ${name}-posen`;
-  const frontAlt = `Forsideetiketten på ${name}-posen`;
+  const closeLabel = copy.closePhoto;
+  const enlargeLabel = copy.enlarge(name);
+  const frontAlt = copy.photo(name);
 
   return (
     <div className="packaging-preview">

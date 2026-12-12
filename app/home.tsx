@@ -1,0 +1,170 @@
+import Image from "next/image";
+import Link from "next/link";
+import { pageAnchors } from "./anchors";
+import { BusinessContact } from "./business-contact";
+import { AddCoffee, Cart, CartProvider } from "./cart-preview";
+import { contactEmail } from "./contact";
+import { PackagingPreview } from "./packaging-preview";
+import { homeCopy } from "./home-copy";
+import { languages, type Language } from "./languages";
+import { formUrl, siteUrl } from "./site-config";
+import blackGoldPhoto from "./assets/black-gold.webp";
+import coffeeinaPhoto from "./assets/coffeeina.webp";
+import harmoniaPhoto from "./assets/harmonia.webp";
+import logo from "./assets/jkk-logo.webp";
+import synergiaPhoto from "./assets/synergia.webp";
+import espresso from "./espresso.webp";
+import espressoMobile from "./espresso-mobile.webp";
+
+const contactLink = `mailto:${contactEmail}`;
+
+const coffees = [
+  {
+    slug: "black-gold",
+    name: "Black Gold",
+    vippsPrice: 360,
+    photo: blackGoldPhoto,
+  },
+  {
+    slug: "harmonia",
+    name: "Harmonia",
+    vippsPrice: 360,
+    photo: harmoniaPhoto,
+  },
+  {
+    slug: "synergia",
+    name: "Synergia",
+    vippsPrice: 360,
+    photo: synergiaPhoto,
+  },
+  {
+    slug: "coffeeina",
+    name: "Coffeeina",
+    vippsPrice: 330,
+    photo: coffeeinaPhoto,
+  },
+] as const;
+
+const languageOptions = [
+  { language: "nb", label: "NO", name: "Norsk" },
+  { language: "en", label: "EN", name: "English" },
+] as const;
+
+export function Home({ language }: Readonly<{ language: Language }>) {
+  const copy = homeCopy[language];
+  return (
+    <CartProvider products={coffees.map(({ slug, name, vippsPrice }) => ({ slug, name, vippsPrice }))}>
+      <a className="skip" href={`#${pageAnchors.content}`}>{copy.skip}</a>
+      <header className="site-header">
+        <div className="wrap topbar">
+          <div className="brand-preview">
+            <a className="brand" href={`#${pageAnchors.top}`} aria-describedby="brand-tagline">
+              <Image className="brand-logo" src={logo} alt="JKK FoodIn" />
+            </a>
+            <span className="brand-tagline" id="brand-tagline" role="tooltip">{copy.tagline}</span>
+          </div>
+          <nav className="main-nav" aria-label={copy.menu}>
+            <a href={`#${pageAnchors.coffee}`}>{copy.coffee}</a>
+            <a href={`#${pageAnchors.business}`}>{copy.business}</a>
+            <a href={`#${pageAnchors.about}`}>{copy.about}</a>
+          </nav>
+          <div className="topbar-tools">
+            <nav className="language-picker" aria-label={copy.language}>
+              {languageOptions.map((option) => (
+                <Link key={option.language} href={languages[option.language].home} lang={option.language} hrefLang={option.language} aria-label={option.name} aria-current={language === option.language ? "page" : undefined}>
+                  {option.label}
+                </Link>
+              ))}
+            </nav>
+            <Cart language={language} formId={formUrl ? process.env.ORDER_FORM_ID?.trim() : undefined} formUrl={formUrl} />
+          </div>
+        </div>
+      </header>
+      <main id={pageAnchors.content} tabIndex={-1}>
+        <section className="wrap hero" aria-labelledby="overskrift">
+          <div className="hero-copy">
+            <p className="eyebrow">Momentum Coffee</p>
+            <h1 id="overskrift">{copy.heading}</h1>
+            <p className="hero-intro">{copy.intro}</p>
+            <a className="action jump" href={`#${pageAnchors.coffee}`}>
+              {copy.explore} <span aria-hidden="true">↘</span>
+            </a>
+          </div>
+          <picture className="hero-photo">
+            <source
+              media="(max-width: 43.75rem)"
+              srcSet={`${espressoMobile.src} ${espressoMobile.width}w, ${espresso.src} ${espresso.width}w`}
+              sizes="93vw"
+            />
+            <Image src={espresso} alt={copy.photo} loading="eager" fetchPriority="high" />
+          </picture>
+        </section>
+        <section className="wrap business" id={pageAnchors.business} aria-labelledby="bedrift-tittel">
+          <div>
+            <h2 id="bedrift-tittel">{copy.businessHeading}</h2>
+            <p>{copy.businessIntro}</p>
+          </div>
+          <BusinessContact language={language} formId={formUrl ? process.env.BUSINESS_FORM_ID?.trim() : undefined} formUrl={formUrl} />
+        </section>
+        <section className="wrap order-info" id={pageAnchors.order} aria-labelledby="bestilling-tittel">
+          <div>
+            <h2 id="bestilling-tittel">{copy.orderHeading}</h2>
+            <p>{copy.orderIntro}</p>
+            <p><strong>{copy.deliveryTitle}</strong>{" "}{copy.deliveryTerms}</p>
+          </div>
+        </section>
+        <section className="wrap selection" id={pageAnchors.coffee} aria-labelledby="kaffe-tittel">
+          <div className="section-heading">
+            <h2 id="kaffe-tittel">{copy.selection}</h2>
+            <p>{copy.selectionIntro}</p>
+          </div>
+          <ul className="range">
+            {coffees.map((coffee) => (
+              <li className="coffee" key={coffee.slug}>
+                <div className="coffee-art">
+                  <PackagingPreview language={language} slug={coffee.slug} name={coffee.name} front={coffee.photo} />
+                </div>
+                <div className="coffee-copy">
+                  <h3>{coffee.name}</h3>
+                  <p className="coffee-taste">{copy.products[coffee.slug].taste}</p>
+                  <p>{copy.products[coffee.slug].description}</p>
+                  <p className="blend">{copy.products[coffee.slug].blend}</p>
+                  <p className="coffee-price">
+                    <strong>{coffee.vippsPrice}&nbsp;{copy.currency}</strong>
+                    <span>1&nbsp;kg</span>
+                  </p>
+                  <AddCoffee language={language} product={{ slug: coffee.slug, name: coffee.name, vippsPrice: coffee.vippsPrice }} />
+                </div>
+              </li>
+            ))}
+          </ul>
+          <details className="coffee-labels">
+            <summary>{copy.productDetails}</summary>
+            {copy.productDetailsText.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </details>
+        </section>
+        <section className="about" id={pageAnchors.about} aria-labelledby="om-tittel">
+          <div className="wrap about-inner">
+            <h2 id="om-tittel">{copy.about}</h2>
+            <div className="about-copy">
+              {copy.aboutText.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer className="wrap footer">
+        <address className="company-details" id={pageAnchors.contact}>
+          <span>{copy.importer}</span>
+          <span className="brand">JKK FoodIn Walach</span>
+          <span>Hesteskoen 9<br />3647 Hvittingfoss, {copy.country}</span>
+          <span>{copy.registration}{" "}938&nbsp;706&nbsp;883</span>
+          <a href={contactLink}>{contactEmail}</a>
+        </address>
+        <div className="footer-links">
+          <Link href={languages[language].privacy}>{copy.privacy}</Link>
+          {!siteUrl && <span className="footer-note">{copy.preview}</span>}
+        </div>
+      </footer>
+    </CartProvider>
+  );
+}

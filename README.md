@@ -6,6 +6,8 @@ Statisk nettsted for JKK FoodIn med kaffeutvalg, handlekurv og skjemaer for best
 
 Krever Node 24 og npm. Kjør `npm ci` og `npm run dev` fra prosjektroten. IntelliJ: åpne denne mappen og velg **Start JKK FoodIn**. Åpne <http://127.0.0.1:3117/>. `npm run lint` kontrollerer kode; `npm run build` lager en statisk eksport i `out/`. `app/` inneholder nettsiden, `.run/` inneholder IntelliJ-konfigurasjonen.
 
+Norsk ligger på forsiden og engelsk på `/en/`, under samme prosjektsti på GitHub Pages. Språkvalget deler handlekurven mellom sidene. Engelsk skjema sender kunden videre til den engelske bekreftelsessiden, og e-posten til JKK får feltet `Språk: English`.
+
 ## Første GitHub Pages-publisering
 
 - Repository: <https://github.com/ltj54/jkk-foodin-walach>

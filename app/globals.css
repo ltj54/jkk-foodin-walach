@@ -84,9 +84,9 @@ body:has(.brand-preview) [id] { scroll-margin-top: 8rem; }
   visibility: visible;
 }
 
-nav { display: flex; gap: clamp(1rem, 4vw, 2.6rem); }
-nav a { padding-block: .65rem; text-decoration: none; }
-nav a:hover { text-decoration: underline; }
+.main-nav { display: flex; gap: clamp(1rem, 4vw, 2.6rem); }
+.main-nav a { padding-block: .65rem; text-decoration: none; }
+.main-nav a:hover { text-decoration: underline; }
 
 .topbar-tools {
   display: flex;
@@ -117,7 +117,10 @@ nav a:hover { text-decoration: underline; }
 }
 
 .language-picker [aria-current] { background: var(--cream); color: var(--wine); }
-.language-picker button { border: 0; border-inline-start: 1px solid var(--line); background: transparent; color: var(--muted); font: inherit; }
+.language-picker a { color: var(--muted); text-decoration: none; }
+.language-picker a + a { border-inline-start: 1px solid var(--line); }
+.language-picker a:hover { text-decoration: underline; }
+.language-picker a:focus-visible { outline-offset: -3px; }
 
 .cart button { color: inherit; font-family: inherit; }
 
@@ -487,8 +490,8 @@ h3 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
 @media (max-width: 39rem) {
   .topbar { position: relative; grid-template-columns: auto minmax(0, 1fr); gap: 0 1rem; }
   .brand-preview { --logo-height: 4.25rem; position: static; }
-  .topbar nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; gap: 0 clamp(.65rem, 3.5vw, 1.25rem); font-size: .9rem; }
-  .topbar nav a { padding-block: .4rem .55rem; }
+  .topbar .main-nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; gap: 0 clamp(.65rem, 3.5vw, 1.25rem); font-size: .9rem; }
+  .topbar .main-nav a { padding-block: .4rem .55rem; }
   .topbar-tools { grid-column: 2; grid-row: 1; }
   .cart-trigger { gap: .3rem; padding-inline: .45rem; }
 }
