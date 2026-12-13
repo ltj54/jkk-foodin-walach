@@ -10,6 +10,15 @@ export const homeCopy = {
     orderHeading: "Bestilling for privatkunder",
     orderIntro: "Legg kaffen i handlekurven. Når vi mottar forespørselen, bekrefter vi totalprisen og sender deg en betalingslenke fra Vipps. Du kan betale med Vipps eller kort.",
     deliveryTitle: "Frakt i Norge.", deliveryTerms: "Maks 200 kr til og med 6 kg. Fri frakt over 6 kg.",
+    deliveryAndReturns: {
+      heading: "Levering og retur",
+      dispatch: "Vi sender normalt varene samme dag som vi mottar betalingen, eller dagen etter. Vi bekrefter forventet leveringstid og totalpris før vi sender betalingslenken.",
+      voluntaryReturns: "Hvis du ombestemmer deg, kan vi ta imot frivillig retur etter avtale. Du betaler returportoen, og kaffeposene må være uåpnede og uskadde. Når vi har mottatt og kontrollert returen, refunderer vi prisen på kaffen. Frakten for den opprinnelige leveringen refunderes ikke ved frivillig retur.",
+      withdrawal: "Lovfestet angrerett gjelder i tillegg. Som privatkunde kan du normalt angre innen 14 dager etter at du har mottatt varene. Gi oss beskjed på e-post eller bruk det standardiserte angreskjemaet.",
+      form: "Last ned angreskjemaet (PDF)",
+      returnAddress: "Returadresse",
+      complaint: "Ta kontakt på e-post hvis varen er skadet eller du har fått feil vare.",
+    },
     selection: "Kaffeutvalget", selectionIntro: "Hele kaffebønner fra mild til kraftig smak", currency: "kr",
     productDetails: "Produktopplysninger",
     productDetailsText: [
@@ -42,6 +51,15 @@ export const homeCopy = {
     orderHeading: "Ordering for private customers",
     orderIntro: "Add coffee to your cart and send us an order request. We’ll confirm the total and send you a Vipps payment link. You can pay with Vipps or by card.",
     deliveryTitle: "Delivery within Norway.", deliveryTerms: "Up to NOK 200 for orders of 6 kg or less. Free delivery on orders over 6 kg.",
+    deliveryAndReturns: {
+      heading: "Delivery and returns",
+      dispatch: "We normally dispatch orders the day we receive payment or the following day. We’ll confirm the expected delivery time and total price before sending the payment link.",
+      voluntaryReturns: "If you change your mind, we can accept a voluntary return by arrangement. You pay the return postage, and the coffee bags must be unopened and undamaged. Once we’ve received and checked the return, we’ll refund the price of the coffee. The original delivery charge is not refunded under our voluntary returns policy.",
+      withdrawal: "Your statutory right to withdraw also applies. If you’re buying as a private customer, you can normally withdraw within 14 days of receiving the goods. Let us know by email or use the standard withdrawal form.",
+      form: "Download the withdrawal form (PDF, Norwegian)",
+      returnAddress: "Return address",
+      complaint: "Contact us by email if your goods arrive damaged or you receive the wrong item.",
+    },
     selection: "Our coffees", selectionIntro: "Whole coffee beans, from mild to strong", currency: "NOK",
     productDetails: "Product information",
     productDetailsText: [

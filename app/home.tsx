@@ -17,6 +17,7 @@ import espresso from "./espresso.webp";
 import espressoMobile from "./espresso-mobile.webp";
 
 const contactLink = `mailto:${contactEmail}`;
+const withdrawalForm = "https://signform.no/dss/statlige-blanketter?id=6174&task=form.downloadFile";
 
 const coffees = [
   {
@@ -52,6 +53,7 @@ const languageOptions = [
 
 export function Home({ language }: Readonly<{ language: Language }>) {
   const copy = homeCopy[language];
+  const delivery = copy.deliveryAndReturns;
   return (
     <CartProvider products={coffees.map(({ slug, name, vippsPrice }) => ({ slug, name, vippsPrice }))}>
       <a className="skip" href={`#${pageAnchors.content}`}>{copy.skip}</a>
@@ -111,6 +113,15 @@ export function Home({ language }: Readonly<{ language: Language }>) {
             <h2 id="bestilling-tittel">{copy.orderHeading}</h2>
             <p>{copy.orderIntro}</p>
             <p><strong>{copy.deliveryTitle}</strong>{" "}{copy.deliveryTerms}</p>
+            <details className="info-details">
+              <summary>{delivery.heading}</summary>
+              <p>{delivery.dispatch}</p>
+              <p>{delivery.voluntaryReturns}</p>
+              <p><strong>{delivery.returnAddress}</strong>{" · "}JKK FoodIn Walach, Hesteskoen 9, 3647 Hvittingfoss</p>
+              <p>{delivery.withdrawal}</p>
+              <p><a href={contactLink}>{contactEmail}</a> · <a href={withdrawalForm} hrefLang="nb">{delivery.form}</a></p>
+              <p>{delivery.complaint}</p>
+            </details>
           </div>
         </section>
         <section className="wrap selection" id={pageAnchors.coffee} aria-labelledby="kaffe-tittel">
@@ -138,7 +149,7 @@ export function Home({ language }: Readonly<{ language: Language }>) {
               </li>
             ))}
           </ul>
-          <details className="coffee-labels">
+          <details className="info-details">
             <summary>{copy.productDetails}</summary>
             {copy.productDetailsText.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </details>

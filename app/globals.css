@@ -389,9 +389,9 @@ h3 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
 }
 .packaging-open:focus-visible { outline-offset: -.25rem; }
 
-.coffee-labels { margin-top: 1.25rem; padding-top: .8rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
-.coffee-labels summary { width: fit-content; color: var(--wine); font-weight: 650; cursor: pointer; }
-.coffee-labels p { max-width: 65ch; margin: .6rem 0 0; }
+.info-details { margin-top: 1.25rem; padding-top: .8rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+.info-details summary { width: fit-content; color: var(--wine); font-weight: 650; cursor: pointer; }
+.info-details p { max-width: 65ch; margin: .6rem 0 0; }
 
 .packaging-size-button, .contact-dialog-close {
   display: grid;
