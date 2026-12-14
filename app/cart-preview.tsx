@@ -125,7 +125,7 @@ export function Cart({ formId, formUrl, language }: Readonly<{ formId?: string; 
                 <div><dt>{copy.subtotal} ({totalBags} kg)</dt><dd>{formatPrice(subtotal)}</dd></div>
                 <div><dt>{copy.delivery}</dt><dd aria-live="polite">{shipping}</dd></div>
               </dl>
-              <RequestForm className="cart-request" formId={formId} formUrl={formUrl} subject={orderSubject} language={language}>
+              <RequestForm className="cart-request" formId={formId} formUrl={formUrl} subject={orderSubject} language={language} includesCart>
                 <h3>{copy.order}</h3>
                 <p>{copy.payment}</p>
                 <input type="hidden" name="Ordre" value={orderSummary} />
