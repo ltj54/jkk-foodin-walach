@@ -1,1 +1,1 @@
-export const contactEmail = "jkkfoodin@gmail.com";
+export const contactEmail = "post@jkkfoodin.no";
