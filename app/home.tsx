@@ -57,6 +57,7 @@ export function Home({ language }: Readonly<{ language: Language }>) {
   return (
     <CartProvider products={coffees.map(({ slug, name, vippsPrice }) => ({ slug, name, vippsPrice }))}>
       <a className="skip" href={`#${pageAnchors.content}`}>{copy.skip}</a>
+      <p className="site-wip"><strong>WIP</strong> <span>{copy.workInProgress}</span></p>
       <header className="site-header">
         <div className="wrap topbar">
           <div className="brand-preview">

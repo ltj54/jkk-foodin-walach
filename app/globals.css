@@ -37,6 +37,17 @@ body:has(.brand-preview) [id] { scroll-margin-top: 8rem; }
 
 .skip:focus { transform: none; }
 
+.site-wip {
+  margin: 0;
+  padding: .4rem 1rem;
+  background: var(--wine);
+  color: var(--paper);
+  text-align: center;
+  font-size: .875rem;
+}
+
+.site-wip strong { margin-inline-end: .35rem; }
+
 .site-header {
   position: sticky;
   top: 0;

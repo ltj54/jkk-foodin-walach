@@ -1,5 +1,6 @@
 export const homeCopy = {
   nb: {
+    workInProgress: "Nettsiden er under arbeid",
     skip: "Gå til hovedinnhold", tagline: "God kaffe. En bedre hverdag.", menu: "Hovedmeny", language: "Språk",
     coffee: "Kaffen", business: "Bedrift", about: "Om oss",
     heading: "Kaffe fra et familie\u00adbrenneri i\u00a0Polen",
@@ -41,6 +42,7 @@ export const homeCopy = {
     },
   },
   en: {
+    workInProgress: "Website under development",
     skip: "Skip to main content", tagline: "Good coffee. Better days.", menu: "Main navigation", language: "Language",
     coffee: "Coffee", business: "For businesses", about: "About us",
     heading: "Coffee from a family-run roastery in Poland",
