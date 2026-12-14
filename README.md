@@ -17,23 +17,55 @@ Norsk ligger på forsiden og engelsk på `/en/`, under samme prosjektsti på Git
 
 Forhåndsvisningen kan kobles til et eget domene via **Settings → Pages → Custom domain** før DNS endres hos domeneforhandleren. Workflowen leser Pages-adressen og bygger til dokumentroten når adressen ikke har en prosjektsti. Send-knappene og søkemotorindeksering forblir deaktivert i Pages-bygget. Når DNS peker riktig, verifiser HTTPS og begge språkene. [GitHub Pages om eget domene](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
 
-## Eget domene
+## SFTP-opplasting til Domeneshop
 
-Bygg med `SITE_AT_ROOT=1` og sett `SITE_URL` til den endelige HTTPS-adressen, for eksempel `https://jkkfoodin.example/`. `SITE_URL` brukes til sidens kanoniske adresse, skjemaadressen hos FormSubmit og returen til bekreftelsessiden. Last innholdet i `out/` opp til dokumentroten på webhotellet.
+SFTP-opplastingen publiserer driftsversjonen av [jkkfoodin.no](https://jkkfoodin.no/). Kjør den når endringene er klare. GitHub Pages har sitt eget oppsett for forhåndsvisningen.
 
-Sett `ORDER_FORM_ID` og `BUSINESS_FORM_ID` for skjemaene som skal aktiveres. FormSubmit må verifiseres på det endelige domenet. For lokal testing av GitHub-oppsettet brukes den fullstendige forhåndsvisningsadressen som `NEXT_PUBLIC_FORMSUBMIT_FORM_URL` i `.env.local`. GitHub Pages-bygget viser skissen med deaktiverte sendeknapper og `noindex`.
+### Engangsoppsett på en ny maskin
 
-### Oppdatere Domeneshop
+1. Installer Node.js 24 med npm, PowerShell 7 (`pwsh`) og Windows OpenSSH-klienten (`sftp.exe`). Kjør `npm ci` fra prosjektroten.
+2. Legg inn de aktiverte FormSubmit-ID-ene i `.env.local` i prosjektroten. Bruk ID-ene for `jkkfoodin.no`.
 
-Kjør fra prosjektroten i PowerShell når endringene er klare til publisering:
+   ```dotenv
+   ORDER_FORM_ID=DIN_BESTILLINGS_ID
+   BUSINESS_FORM_ID=DIN_BEDRIFTS_ID
+   ```
 
-```powershell
-pwsh -NoProfile -File .\scripts\deploy-domeneshop.ps1
-```
+3. Opprett `private/domeneshop-deploy.psd1` med tilkoblingsdetaljene fra Domeneshop. Bytt ut `DITT_FTP_BRUKERNAVN` med brukernavnet for filoverføring. [Domeneshops guide til tilkoblingsdetaljer](https://help.domeneshop.no/nb/articles/810426-hvordan-endre-ftp-passordet-for-webhosting)
 
-Legg filoverføringsinnstillingene fra Domeneshop i den ignorerte filen `private/domeneshop-deploy.psd1`. Feltene er `HostName`, `Port`, `UserName` og `RemoteDirectory` (`public_html/default`). Skriv passordet direkte i SFTP-prompten. Ved første tilkobling fra en ny maskin må serverens nøkkel være verifisert og lagret i OpenSSH.
+   ```powershell
+   @{
+       HostName        = 'sftp1.no1.essentialhosting.net'
+       Port            = 22
+       UserName        = 'DITT_FTP_BRUKERNAVN'
+       RemoteDirectory = 'public_html/default'
+   }
+   ```
 
-Skriptet kjører lint og bygger for `https://jkkfoodin.no/` i `private/domeneshop-out/`. Det oppretter nødvendige undermapper på webhotellet, laster opp filene og sammenligner kontrollsummene. Eldre filer på webhotellet beholdes. Bruk `-PrepareOnly` for å kjøre de lokale kontrollene uten opplasting. Publiseringen krever ingen commit, push eller DNS-endring.
+4. Ved første tilkobling på en ny maskin, åpne en vanlig SFTP-økt med `sftp -P 22 DITT_FTP_BRUKERNAVN@sftp1.no1.essentialhosting.net`. Bekreft servernøkkelen etter at du har kontrollert fingeravtrykket mot Domeneshops opplysninger. Du kan avslutte med `exit` ved `sftp>`.
+
+Begge konfigurasjonsfilene er ignorert av Git. Skriv filoverføringspassordet direkte i SFTP-prompten når du blir bedt om det. Tegnene vises ikke mens du skriver.
+
+### Ved hver oppdatering
+
+1. Lagre endringene. Kjør commit og push hvis du også vil lagre endringene på GitHub. Domeneshop-skriptet bygger fra filene du har lokalt, inkludert endringer som ligger utenfor en commit.
+2. Kjør kommandoen fra prosjektroten. Bruk `-PrepareOnly` på slutten hvis du bare vil kontrollere driftsbygget lokalt først.
+
+   ```powershell
+   pwsh -NoProfile -File .\scripts\deploy-domeneshop.ps1
+   ```
+
+3. Vent mens skriptet kjører lint og bygger for `https://jkkfoodin.no/` i `private/domeneshop-out/`. Skriv SFTP-passordet og trykk Enter når du får prompten. Skriptet oppretter undermappene i `public_html/default` og laster opp filene. Det henter deretter kopier fra serveren og sammenligner kontrollsummene. Opplastingen er bekreftet når meldingen **Alle … filer er lastet opp og verifisert** vises.
+4. Åpne [den norske forsiden](https://jkkfoodin.no/) og [den engelske forsiden](https://jkkfoodin.no/en/). Sjekk at endringen vises og at bildene og språkbyttet fungerer. Ved endringer i skjemaene, avtal en merket testinnsending og kontroller bekreftelsessiden og mottaket hos JKK.
+
+### Hvis noe stopper
+
+- **Lint eller bygg feiler.** Rett feilen som står i terminalen og kjør med `-PrepareOnly` først.
+- **FormSubmit-kontrollen feiler.** Sjekk at begge ID-ene er satt i `.env.local`, og at de gjelder mottakeren og domenet vi bruker i drift.
+- **SFTP avviser innloggingen.** Sjekk serveradresse og bruker i `private/domeneshop-deploy.psd1`. Bruk passordet for filoverføring hos Domeneshop.
+- **Overføringen avbrytes.** Kjør skriptet på nytt. Det oppretter manglende mapper og laster opp filene på nytt. Eldre filer som ikke lenger inngår i bygget, beholdes på serveren.
+
+Den vanlige SFTP-publiseringen krever ingen DNS-endring. Ved lokale tester av forhåndsvisningen kan `NEXT_PUBLIC_FORMSUBMIT_FORM_URL` settes i `.env.local`. Driftsbygget bruker `https://jkkfoodin.no/` for skjemaene og bekreftelseslenkene.
 
 ## Lokalt kundeunderlag
 
