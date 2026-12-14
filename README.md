@@ -23,6 +23,18 @@ Bygg med `SITE_AT_ROOT=1` og sett `SITE_URL` til den endelige HTTPS-adressen, fo
 
 Sett `ORDER_FORM_ID` og `BUSINESS_FORM_ID` for skjemaene som skal aktiveres. FormSubmit må verifiseres på det endelige domenet. For lokal testing av GitHub-oppsettet brukes den fullstendige forhåndsvisningsadressen som `NEXT_PUBLIC_FORMSUBMIT_FORM_URL` i `.env.local`. GitHub Pages-bygget viser skissen med deaktiverte sendeknapper og `noindex`.
 
+### Oppdatere Domeneshop
+
+Kjør fra prosjektroten i PowerShell når endringene er klare til publisering:
+
+```powershell
+pwsh -NoProfile -File .\scripts\deploy-domeneshop.ps1
+```
+
+Legg filoverføringsinnstillingene fra Domeneshop i den ignorerte filen `private/domeneshop-deploy.psd1`. Feltene er `HostName`, `Port`, `UserName` og `RemoteDirectory` (`public_html/default`). Skriv passordet direkte i SFTP-prompten. Ved første tilkobling fra en ny maskin må serverens nøkkel være verifisert og lagret i OpenSSH.
+
+Skriptet kjører lint og bygger for `https://jkkfoodin.no/` i `private/domeneshop-out/`. Det oppretter nødvendige undermapper på webhotellet, laster opp filene og sammenligner kontrollsummene. Eldre filer på webhotellet beholdes. Bruk `-PrepareOnly` for å kjøre de lokale kontrollene uten opplasting. Publiseringen krever ingen commit, push eller DNS-endring.
+
 ## Lokalt kundeunderlag
 
 `private/` er ignorert av Git og brukes til vedlegg, rå e-post, interne notater og kravspesifikasjonen `private/KRAVSPESIFIKASJON.md`. `AVTALEUTKAST_NETTSIDE_OG_DRIFT.md` er et lokalt, ignorert utkast. Webversjonene av logoen og posebildene ligger i `app/assets/`.

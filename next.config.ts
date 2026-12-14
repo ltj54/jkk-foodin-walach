@@ -24,5 +24,9 @@ export default function nextConfig(phase: string): NextConfig {
     };
   }
 
-  return { ...config, output: "export" };
+  const exportConfig: NextConfig = { ...config, output: "export" };
+  if (process.env.JKK_DOMENESHOP_BUILD === "1") {
+    exportConfig.distDir = "private/domeneshop-out";
+  }
+  return exportConfig;
 }
