@@ -35,7 +35,7 @@ const coffees = [
   {
     slug: "synergia",
     name: "Synergia",
-    vippsPrice: 360,
+    vippsPrice: 350,
     photo: synergiaPhoto,
   },
   {
