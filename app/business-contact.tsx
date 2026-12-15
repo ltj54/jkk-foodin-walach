@@ -7,7 +7,7 @@ import { commerceCopy } from "./commerce-copy";
 import type { Language } from "./languages";
 import { RequestForm } from "./request-form";
 
-export function BusinessContact({ formId, formUrl, language }: Readonly<{ formId?: string; formUrl?: string; language: Language }>) {
+export function BusinessContact({ formId, language }: Readonly<{ formId?: string; language: Language }>) {
   const copy = commerceCopy[language];
   const dialog = useRef<HTMLDialogElement>(null);
   const [includeCart, setIncludeCart] = useState(false);
@@ -39,7 +39,7 @@ export function BusinessContact({ formId, formUrl, language }: Readonly<{ formId
             <span aria-hidden="true">×</span>
           </button>
         </div>
-        <RequestForm className="business-request" formId={formId} formUrl={formUrl} subject={subject} language={language} includesCart={attachCart}>
+        <RequestForm className="business-request" formId={formId} subject={subject} language={language} includesCart={attachCart}>
           <label>
             <span>{copy.company}</span>
             <input name="Bedrift" autoComplete="organization" required />

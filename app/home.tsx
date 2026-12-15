@@ -7,7 +7,7 @@ import { contactEmail } from "./contact";
 import { PackagingPreview } from "./packaging-preview";
 import { homeCopy } from "./home-copy";
 import { languages, type Language } from "./languages";
-import { formUrl, siteUrl } from "./site-config";
+import { siteUrl } from "./site-config";
 import blackGoldPhoto from "./assets/black-gold.webp";
 import coffeeinaPhoto from "./assets/coffeeina.webp";
 import harmoniaPhoto from "./assets/harmonia.webp";
@@ -79,7 +79,7 @@ export function Home({ language }: Readonly<{ language: Language }>) {
                 </Link>
               ))}
             </nav>
-            <Cart language={language} formId={formUrl ? process.env.ORDER_FORM_ID?.trim() : undefined} formUrl={formUrl} />
+            <Cart language={language} formId={siteUrl ? process.env.FORMSPREE_ORDER_FORM_ID?.trim() : undefined} />
           </div>
         </div>
       </header>
@@ -107,7 +107,7 @@ export function Home({ language }: Readonly<{ language: Language }>) {
             <h2 id="bedrift-tittel">{copy.businessHeading}</h2>
             <p>{copy.businessIntro}</p>
           </div>
-          <BusinessContact language={language} formId={formUrl ? process.env.BUSINESS_FORM_ID?.trim() : undefined} formUrl={formUrl} />
+          <BusinessContact language={language} formId={siteUrl ? process.env.FORMSPREE_BUSINESS_FORM_ID?.trim() : undefined} />
         </section>
         <section className="wrap order-info" id={pageAnchors.order} aria-labelledby="bestilling-tittel">
           <div>

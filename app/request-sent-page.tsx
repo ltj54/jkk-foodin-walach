@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ClearConfirmedCart } from "./clear-confirmed-cart";
 import { languages, type Language } from "./languages";
 
 const confirmationCopy = {
@@ -16,7 +15,6 @@ export function RequestSentPage({ language }: Readonly<{ language: Language }>) 
   const copy = confirmationCopy[language];
   return (
     <main className="wrap content-page">
-      <ClearConfirmedCart />
       <h1>{copy.heading}</h1>
       <p>{copy.reply}</p>
       <Link className="action" href={languages[language].home}>{copy.home}</Link>

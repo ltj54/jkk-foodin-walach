@@ -25,10 +25,10 @@ try {
     $pages = @{ 'index.html' = 'foresporsel-sendt/'; 'en/index.html' = 'en/request-sent/' }
     foreach ($page in $pages.GetEnumerator()) {
         $html = Get-Content -LiteralPath (Join-Path $output $page.Key) -Raw -Encoding utf8
-        $formCount = [regex]::Matches($html, '\\"formId\\":\\"[^"\\]+\\"').Count
-        $confirmationUrl = $siteUrl + $page.Value
-        if ($formCount -lt 2 -or -not $html.Contains('name="_next" value="' + $confirmationUrl + '"')) {
-            throw "Kontroller FormSubmit-ID-ene og bekreftelseslenken for $($page.Key)."
+        $formIds = @([regex]::Matches($html, '\\"formId\\":\\"([a-zA-Z0-9]+)\\"') |
+            ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+        if ($formIds.Count -ne 2 -or -not $html.Contains('action="https://formspree.io/f/')) {
+            throw "Legg inn to ulike Formspree-ID-er i .env.local. Skjemakontrollen feilet for $($page.Key)."
         }
         if (-not (Test-Path -LiteralPath (Join-Path $output ($page.Value + 'index.html')) -PathType Leaf)) {
             throw "Bekreftelsessiden mangler for $($page.Key)."

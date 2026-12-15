@@ -24,11 +24,11 @@ SFTP-opplastingen publiserer driftsversjonen av [jkkfoodin.no](https://jkkfoodin
 ### Engangsoppsett på en ny maskin
 
 1. Installer Node.js 24 med npm, PowerShell 7 (`pwsh`) og Windows OpenSSH-klienten (`sftp.exe`). Kjør `npm ci` fra prosjektroten.
-2. Legg inn de aktiverte FormSubmit-ID-ene i `.env.local` i prosjektroten. Bruk ID-ene for `jkkfoodin.no`.
+2. Opprett to skjemaer i Formspree med en bekreftet mottakeradresse, ett for private bestillinger og ett for bedriftsforespørsler. Legg inn de to ID-ene fra skjemaadressene (`https://formspree.io/f/SKJEMA_ID`) i `.env.local` i prosjektroten. Sett eventuelt domenebegrensningen til `jkkfoodin.no` for begge skjemaene før publisering. [Formsprees oppsettguide](https://help.formspree.io/articles/building-your-form/building-an-html-form/)
 
    ```dotenv
-   ORDER_FORM_ID=DIN_BESTILLINGS_ID
-   BUSINESS_FORM_ID=DIN_BEDRIFTS_ID
+   FORMSPREE_ORDER_FORM_ID=DIN_BESTILLINGS_ID
+   FORMSPREE_BUSINESS_FORM_ID=DIN_BEDRIFTS_ID
    ```
 
 3. Opprett `private/domeneshop-deploy.psd1` med tilkoblingsdetaljene fra Domeneshop. Bytt ut `DITT_FTP_BRUKERNAVN` med brukernavnet for filoverføring. [Domeneshops guide til tilkoblingsdetaljer](https://help.domeneshop.no/nb/articles/810426-hvordan-endre-ftp-passordet-for-webhosting)
@@ -61,11 +61,11 @@ Begge konfigurasjonsfilene er ignorert av Git. Skriv filoverføringspassordet di
 ### Hvis noe stopper
 
 - **Lint eller bygg feiler.** Rett feilen som står i terminalen og kjør med `-PrepareOnly` først.
-- **FormSubmit-kontrollen feiler.** Sjekk at begge ID-ene er satt i `.env.local`, og at de gjelder mottakeren og domenet vi bruker i drift.
+- **Formspree-kontrollen feiler.** Sjekk at begge ID-ene er ulike og satt i `.env.local`. Kontroller mottakeradressen og eventuell domenebegrensning i Formspree før opplasting.
 - **SFTP avviser innloggingen.** Sjekk serveradresse og bruker i `private/domeneshop-deploy.psd1`. Bruk passordet for filoverføring hos Domeneshop.
 - **Overføringen avbrytes.** Kjør skriptet på nytt. Det oppretter manglende mapper og laster opp filene på nytt. Eldre filer som ikke lenger inngår i bygget, beholdes på serveren.
 
-Den vanlige SFTP-publiseringen krever ingen DNS-endring. Ved lokale tester av forhåndsvisningen kan `NEXT_PUBLIC_FORMSUBMIT_FORM_URL` settes i `.env.local`. Driftsbygget bruker `https://jkkfoodin.no/` for skjemaene og bekreftelseslenkene.
+Den vanlige SFTP-publiseringen krever ingen DNS-endring. For en lokal test kan du bruke egne Formspree-testskjemaer med `SITE_AT_ROOT=1` og `SITE_URL=http://127.0.0.1:3117/`. Tilbakestill test-ID-ene før du lager driftsbygget.
 
 ## Lokalt kundeunderlag
 

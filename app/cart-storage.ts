@@ -1,7 +1,5 @@
 const storageKey = "jkk-foodin-cart";
 const changeEvent = "jkk-foodin-cart-change";
-const pendingOrderKey = "jkk-foodin-pending-cart";
-const confirmationParam = "cart-request";
 let memoryCart: string | undefined;
 
 export function readCart() {
@@ -55,36 +53,4 @@ export function updateCart(quantities: Record<string, number>) {
     memoryCart = snapshot;
   }
   window.dispatchEvent(new Event(changeEvent));
-}
-
-export function cartConfirmationUrl(confirmationUrl: string) {
-  const url = new URL(confirmationUrl);
-  if (url.origin !== window.location.origin) return confirmationUrl;
-
-  try {
-    const requestId = crypto.randomUUID();
-    sessionStorage.setItem(pendingOrderKey, JSON.stringify([requestId, readCart()]));
-    url.searchParams.set(confirmationParam, requestId);
-    return url.href;
-  } catch {
-    return confirmationUrl;
-  }
-}
-
-export function clearConfirmedCart() {
-  const requestId = new URLSearchParams(window.location.search).get(confirmationParam);
-  if (!requestId) return;
-
-  try {
-    const pending = sessionStorage.getItem(pendingOrderKey);
-    if (!pending) return;
-
-    const [pendingId, submittedCart] = JSON.parse(pending);
-    if (requestId !== pendingId) return;
-
-    sessionStorage.removeItem(pendingOrderKey);
-    if (readCart() === submittedCart) updateCart({});
-  } catch {
-    // Keep the cart if the browser cannot verify the submission.
-  }
 }

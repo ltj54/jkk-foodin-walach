@@ -10,6 +10,8 @@ export const commerceCopy = {
     name: "Navn", email: "E-post", phone: "Mobilnummer (valgfritt)", address: "Gateadresse", postcode: "Postnummer", city: "Poststed",
     submit: "Send", contact: "Kontakt oss", closeContact: "Lukk kontakt", company: "Bedrift", contactPerson: "Kontaktperson", message: "Melding",
     includeCart: "Legg ved varer fra handlekurven",
+    sending: "Sender …",
+    sendError: "Vi kunne ikke bekrefte innsendingen. Sjekk med oss på e-post hvis du er usikker på om forespørselen kom fram.",
     closePhoto: "Tilbake til normal visning", enlarge: (name: string) => `Forstørr ${name}-posen`, photo: (name: string) => `Forsideetiketten på ${name}-posen`,
   },
   en: {
@@ -23,6 +25,8 @@ export const commerceCopy = {
     name: "Name", email: "Email", phone: "Mobile number (optional)", address: "Street address", postcode: "Postcode", city: "Town or city",
     submit: "Send", contact: "Contact us", closeContact: "Close contact form", company: "Company", contactPerson: "Contact person", message: "Message",
     includeCart: "Include items from your cart",
+    sending: "Sending …",
+    sendError: "We couldn’t confirm your submission. Email us if you’re unsure whether your request came through.",
     closePhoto: "Close enlarged photo", enlarge: (name: string) => `Enlarge the ${name} bag`, photo: (name: string) => `Front label on the ${name} bag`,
   },
 } as const;
