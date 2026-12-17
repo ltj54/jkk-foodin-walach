@@ -4,6 +4,7 @@ import { pageAnchors } from "./anchors";
 import { BusinessContact } from "./business-contact";
 import { AddCoffee, Cart, CartProvider } from "./cart-preview";
 import { contactEmail } from "./contact";
+import { ContactEmail } from "./contact-email";
 import { PackagingPreview } from "./packaging-preview";
 import { homeCopy } from "./home-copy";
 import { languages, type Language } from "./languages";
@@ -12,11 +13,11 @@ import blackGoldPhoto from "./assets/black-gold.webp";
 import coffeeinaPhoto from "./assets/coffeeina.webp";
 import harmoniaPhoto from "./assets/harmonia.webp";
 import logo from "./assets/jkk-logo.webp";
+import ltjBadge from "./assets/ltj-forsterkermerke.svg";
 import synergiaPhoto from "./assets/synergia.webp";
 import espresso from "./espresso.webp";
 import espressoMobile from "./espresso-mobile.webp";
 
-const contactLink = `mailto:${contactEmail}`;
 const withdrawalForm = "https://signform.no/dss/statlige-blanketter?id=6174&task=form.downloadFile";
 
 const coffees = [
@@ -54,8 +55,23 @@ const languageOptions = [
 export function Home({ language }: Readonly<{ language: Language }>) {
   const copy = homeCopy[language];
   const delivery = copy.deliveryAndReturns;
+  const structuredData = siteUrl && language === "nb" ? {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", name: "JKK FoodIn", url: siteUrl },
+      {
+        "@type": "Organization",
+        name: "JKK FoodIn",
+        legalName: "JKK FoodIn Walach",
+        url: siteUrl,
+        logo: new URL(logo.src, siteUrl).href,
+        email: contactEmail,
+      },
+    ],
+  } : undefined;
   return (
     <CartProvider products={coffees.map(({ slug, name, vippsPrice }) => ({ slug, name, vippsPrice }))}>
+      {structuredData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll("<", String.raw`\u003c`) }} />}
       <a className="skip" href={`#${pageAnchors.content}`}>{copy.skip}</a>
       <p className="site-wip"><strong>WIP</strong> <span>{copy.workInProgress}</span></p>
       <header className="site-header">
@@ -74,7 +90,7 @@ export function Home({ language }: Readonly<{ language: Language }>) {
           <div className="topbar-tools">
             <nav className="language-picker" aria-label={copy.language}>
               {languageOptions.map((option) => (
-                <Link key={option.language} href={languages[option.language].home} lang={option.language} hrefLang={option.language} aria-label={option.name} aria-current={language === option.language ? "page" : undefined}>
+                <Link key={option.language} href={languages[option.language].home} lang={option.language} hrefLang={option.language} aria-label={`${option.label} – ${option.name}`} aria-current={language === option.language ? "page" : undefined}>
                   {option.label}
                 </Link>
               ))}
@@ -120,7 +136,7 @@ export function Home({ language }: Readonly<{ language: Language }>) {
               <p>{delivery.voluntaryReturns}</p>
               <p><strong>{delivery.returnAddress}</strong>{" · "}JKK FoodIn Walach, Hesteskoen 9, 3647 Hvittingfoss</p>
               <p>{delivery.withdrawal}</p>
-              <p><a href={contactLink}>{contactEmail}</a> · <a href={withdrawalForm} hrefLang="nb">{delivery.form}</a></p>
+              <p><ContactEmail language={language} />{" · "}<a href={withdrawalForm} hrefLang="nb">{delivery.form}</a></p>
               <p>{delivery.complaint}</p>
             </details>
           </div>
@@ -170,11 +186,14 @@ export function Home({ language }: Readonly<{ language: Language }>) {
           <span className="brand">JKK FoodIn Walach</span>
           <span>Hesteskoen 9<br />3647 Hvittingfoss, {copy.country}</span>
           <span>{copy.registration}{" "}938&nbsp;706&nbsp;883</span>
-          <a href={contactLink}>{contactEmail}</a>
+          <ContactEmail language={language} />
         </address>
         <div className="footer-links">
           <Link href={languages[language].privacy}>{copy.privacy}</Link>
           {!siteUrl && <span className="footer-note">{copy.preview}</span>}
+          <a className="footer-credit" href="https://www.ltj-production.no/" target="_blank" rel="noopener noreferrer">
+            <Image src={ltjBadge} alt="LTJ Production" />
+          </a>
         </div>
       </footer>
     </CartProvider>

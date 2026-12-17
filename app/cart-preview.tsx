@@ -51,7 +51,7 @@ export function AddCoffee({ product, language }: Readonly<{ product: Product; la
 
   return (
     <div className="coffee-order">
-      <button className="action" type="button" aria-label={copy.addBag(product.name)} onClick={() => changeQuantity(product.slug, 1)}>
+      <button className="action" type="button" aria-label={`${copy.add}, ${product.name}`} onClick={() => changeQuantity(product.slug, 1)}>
         {copy.add} <span aria-hidden="true">+</span>
       </button>
       <span className="coffee-order-count" aria-live="polite">{quantity > 0 && `${quantity} ${copy.inCart}`}</span>

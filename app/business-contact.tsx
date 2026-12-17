@@ -42,19 +42,19 @@ export function BusinessContact({ formId, language }: Readonly<{ formId?: string
         <RequestForm className="business-request" formId={formId} subject={subject} language={language} includesCart={attachCart}>
           <label>
             <span>{copy.company}</span>
-            <input name="Bedrift" autoComplete="organization" required />
+            <input name="Bedrift" autoComplete="organization" />
           </label>
           <label>
             <span>{copy.contactPerson}</span>
-            <input name="Navn" autoComplete="name" required />
+            <input name="Navn" autoComplete="name" />
           </label>
           <label>
-            <span>{copy.email}</span>
+            <span>{copy.email}<span aria-hidden="true">{" *"}</span></span>
             <input name="email" type="email" autoComplete="email" required />
           </label>
           <label>
             <span>{copy.message}</span>
-            <textarea name="Melding" rows={4} required />
+            <textarea name="Melding" rows={4} />
           </label>
           <label className="include-cart">
             <input type="checkbox" checked={attachCart} disabled={!hasCartItems} onChange={(event) => setIncludeCart(event.currentTarget.checked)} />

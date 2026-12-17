@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { contactEmail } from "./contact";
+import { ContactEmail } from "./contact-email";
 import { languages, type Language } from "./languages";
 import { localizedAlternates } from "./site-document";
 
@@ -41,7 +41,7 @@ export function PrivacyPage({ language }: Readonly<{ language: Language }>) {
     <main className="wrap content-page">
       <Link href={languages[language].home}>← {copy.home}</Link>
       <h1>{copy.heading}</h1>
-      <p>{copy.contact}{" "}<a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>
+      <p>{copy.contact}{" "}<ContactEmail language={language} />.</p>
       <p>{copy.purpose}</p>
       <p>{copy.services}</p>
       {process.env.SITE_ON_GITHUB_PAGES === "1" && <p>{copy.previewHost}</p>}

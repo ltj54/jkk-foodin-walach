@@ -6,8 +6,8 @@ import { siteUrl } from "./site-config";
 import "./globals.css";
 
 const titles = {
-  nb: { live: "JKK FoodIn – Hele kaffebønner fra Momentum Coffee", preview: "JKK FoodIn – nettsideskisse", description: "Hele kaffebønner fra familiebrenneriet Momentum Coffee i Polen. JKK FoodIn leverer til privatkunder og bedrifter i Norge." },
-  en: { live: "JKK FoodIn – Whole Coffee Beans from Momentum Coffee", preview: "JKK FoodIn – Website Preview", description: "Whole coffee beans from Momentum Coffee, a family-run roastery in Poland. JKK FoodIn supplies homes and businesses in Norway." },
+  nb: { live: "JKK FoodIn – Hele kaffebønner fra Momentum Coffee", preview: "JKK FoodIn – nettsideskisse", description: "Bestill hele kaffebønner fra Momentum Coffee i 1 kg-poser. Se utvalget fra mild arabika til kraftig robusta. Levering til privatkunder og bedrifter i Norge." },
+  en: { live: "JKK FoodIn – Whole Coffee Beans from Momentum Coffee", preview: "JKK FoodIn – Website Preview", description: "Order 1 kg bags of whole coffee beans from Momentum Coffee, from mild Arabica to strong Robusta. Delivery to homes and businesses in Norway." },
 };
 
 export function siteMetadata(language: Language): Metadata {

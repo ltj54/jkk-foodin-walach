@@ -6,6 +6,7 @@
   --cream: #f2e6d9;
   --wine: #692e2c;
   --line: #dbcbbb;
+  --control-border: #8a7468;
   --wrap: 78rem;
   --display: Georgia, "Times New Roman", serif;
 }
@@ -20,7 +21,10 @@ body {
 }
 
 a { color: inherit; text-underline-offset: .25em; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
+a:focus-visible, button:focus-visible, .request-form input:focus-visible, .request-form textarea:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 4px;
+}
 body:has(.cart-drawer[open], .packaging-dialog[open], .contact-dialog[open]) { overflow: hidden; }
 [id] { scroll-margin-top: 6rem; }
 body:has(.brand-preview) [id] { scroll-margin-top: 8rem; }
@@ -215,7 +219,7 @@ body:has(.brand-preview) [id] { scroll-margin-top: 8rem; }
 }
 
 .cart-header h2 { font-size: 1.9rem; }
-.cart-close { width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid var(--line); background: transparent; font-size: 1.5rem; cursor: pointer; }
+.cart-close { width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid var(--control-border); background: transparent; font-size: 1.5rem; cursor: pointer; }
 .cart-close:hover { background: var(--cream); }
 .cart-empty { padding: 3rem 1.25rem; text-align: center; color: var(--muted); }
 .cart-empty > .bag-icon { color: var(--wine); font-size: 2rem; }
@@ -239,7 +243,7 @@ body:has(.brand-preview) [id] { scroll-margin-top: 8rem; }
   width: 2.75rem;
   height: 2.75rem;
   padding: 0;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-border);
   border-radius: .18rem;
   background: transparent;
   font-size: 1.25rem;
@@ -258,7 +262,7 @@ body:has(.brand-preview) [id] { scroll-margin-top: 8rem; }
   width: 100%;
   min-height: 2.75rem;
   padding: .5rem .65rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-border);
   border-radius: .18rem;
   background: #fffaf3;
   color: var(--ink);
@@ -478,11 +482,63 @@ h3 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
 
 .contact-dialog { width: min(34rem, calc(100% - 2rem)); }
 
+.contact-email { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .25rem .4rem; }
+.contact-email button {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: .25rem;
+  color: var(--wine);
+  background: transparent;
+  cursor: pointer;
+}
+.contact-email button:hover { background: var(--cream); }
+.copy-icon {
+  position: relative;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.copy-icon::before,
+.copy-icon::after {
+  content: "";
+  position: absolute;
+  inline-size: .65rem;
+  block-size: .75rem;
+  border: 1px solid currentColor;
+  border-radius: .125rem;
+}
+.copy-icon::before { inset: 0 auto auto 0; }
+.copy-icon::after { inset: auto 0 0 auto; background: var(--paper); }
+.contact-email button:hover .copy-icon::after { background: var(--cream); }
+.contact-email output { font-size: .85em; }
+.contact-email output:empty { position: absolute; }
+
 .footer { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.25rem; padding-block: 1.75rem; }
 .company-details { display: grid; gap: .4rem; color: var(--muted); font-size: .9rem; font-style: normal; }
 .company-details .brand { color: var(--ink); }
-.footer-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: baseline; font-size: .9rem; }
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: .5rem 1.25rem;
+  margin-inline-start: auto;
+  text-align: end;
+  font-size: .9rem;
+}
 .footer-note { color: var(--muted); font-size: .85rem; }
+.footer-credit {
+  display: block;
+  align-self: center;
+  width: min(100%, 6rem);
+  border-radius: .35rem;
+  background: radial-gradient(ellipse, #26343e, #121a21);
+}
+.footer-credit:hover { background: radial-gradient(ellipse, #344650, #121a21); }
+.footer-credit img { display: block; width: 100%; height: auto; }
 .content-page { min-height: 100svh; padding-block: clamp(2rem, 7vw, 5rem); }
 .content-page h1 { margin-block: 1.4rem 1rem; font-size: clamp(2.25rem, 6vw, 4rem); }
 .content-page p { max-width: 62ch; color: var(--muted); }
